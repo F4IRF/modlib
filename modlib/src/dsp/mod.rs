@@ -21,3 +21,6 @@ pub use fft::Fft;
 mod spectrum;
 #[cfg(feature = "fft")]
 pub use spectrum::Spectrum;
+
+mod power;
+pub use power::PowerMeter;
