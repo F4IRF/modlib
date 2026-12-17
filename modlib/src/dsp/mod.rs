@@ -51,3 +51,6 @@ pub use iq_correction::IqCorrection;
 
 mod biquad;
 pub use biquad::Biquad;
+
+mod cic;
+pub use cic::Cic;

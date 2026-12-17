@@ -110,3 +110,20 @@ fn decimation_matches_direct_filtering_and_rejects_alias() -> Result<(), ConfigE
     }
     Ok(())
 }
+
+#[test]
+fn compensated_cic_rejects_an_image_and_limits_droop() -> Result<(), ConfigError> {
+    use modlib::{Block, dsp::Cic};
+    let mut cic = Cic::new(64, 4)?;
+    for (f, expected) in [(0.08, 1.0), (1.0, 0.0)] {
+        let x: Vec<_> = (0..8192).map(|n| tone(n, f / 64.0)).collect();
+        let mut y = Vec::new();
+        cic.process(&x, &mut y);
+        assert_eq!(y.len(), 128);
+        for z in &y[8..] {
+            assert!((z.norm() - expected).abs() < 0.003, "{}", z.norm());
+        }
+        cic.reset();
+    }
+    Ok(())
+}
