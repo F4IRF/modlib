@@ -40,3 +40,17 @@ fn m2m4_recovers_injected_snr() -> Result<(), ConfigError> {
     }
     Ok(())
 }
+
+#[cfg(feature = "fft")]
+#[test]
+fn spectral_snr_from_welch() -> Result<(), ConfigError> {
+    use modlib::dsp::{SnrEstimator, Spectrum, firdes::Window};
+    for db in [0.0, 3.0, 10.0, 20.0] {
+        let mut out = Vec::new();
+        Spectrum::new(SampleRate::new(48000)?, 256, 256, 256, Window::Rectangular)?
+            .process(&noisy_carrier(db), &mut out);
+        let measured = SnrEstimator::spectral(&out, 0..1).expect("DC carrier");
+        assert!((db - measured).abs() < 1.0, "{db}, measured {measured}");
+    }
+    Ok(())
+}

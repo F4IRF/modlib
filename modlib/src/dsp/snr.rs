@@ -34,6 +34,27 @@ impl SnrEstimator {
         })
     }
 
+    /// Estimates full-band SNR in dB from one linear PSD frame. Bins
+    /// outside the signal range estimate the white noise floor, which is
+    /// also subtracted inside the range. Returns `None` if either region
+    /// is empty, the data are invalid or no signal is resolved.
+    pub fn spectral(psd: &[f64], signal: std::ops::Range<usize>) -> Option<f64> {
+        if signal.is_empty()
+            || signal.end > psd.len()
+            || signal.len() == psd.len()
+            || psd.iter().any(|&p| p < 0.0 || !p.is_finite())
+        {
+            return None;
+        }
+        let outside = psd[..signal.start]
+            .iter()
+            .chain(&psd[signal.end..])
+            .sum::<f64>();
+        let floor = outside / (psd.len() - signal.len()) as f64;
+        let power = psd[signal.clone()].iter().sum::<f64>() - floor * signal.len() as f64;
+        snr_db(power, floor * psd.len() as f64)
+    }
+
     fn estimate(&self) -> Option<f64> {
         let total = self.second / self.length as f64;
         let signal = (2.0 * total * total - self.fourth / self.length as f64).sqrt();
@@ -73,6 +94,16 @@ impl Block for SnrEstimator {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn spectral_bounds() {
+        for band in [0..0, 0..3, 2..4] {
+            assert_eq!(SnrEstimator::spectral(&[1.0, 1.0, 1.0], band), None);
+        }
+        assert_eq!(SnrEstimator::spectral(&[1.0, f64::NAN], 0..1), None);
+        assert_eq!(SnrEstimator::spectral(&[1.0, 1.0], 0..1), None);
+        assert_eq!(SnrEstimator::spectral(&[1.0, 31.0, 1.0], 1..2), Some(10.0));
+    }
+
     #[test]
     fn undefined_windows_do_not_contaminate_the_next() -> Result<(), ConfigError> {
         assert!(SnrEstimator::new(1).is_err());
