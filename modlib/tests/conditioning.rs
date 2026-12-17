@@ -77,3 +77,21 @@ fn acquisition_then_mixing_removes_signed_offset() -> Result<(), ConfigError> {
     }
     Ok(())
 }
+
+#[test]
+fn iq_calibration_restores_the_unit_circle() -> Result<(), ConfigError> {
+    let x: Vec<_> = (0..360)
+        .map(|n| {
+            let t = f64::from(n).to_radians();
+            Complex32::new(t.cos() as f32, (1.2 * (t + 0.12).sin()) as f32)
+        })
+        .collect();
+    let mut y = Vec::new();
+    IqCorrection::new(1.2, 0.12)?.process(&x, &mut y);
+    for (n, z) in y.iter().enumerate() {
+        let t = (n as f64).to_radians();
+        assert!((f64::from(z.im) - t.sin()).abs() < 2e-7);
+        assert!((z.norm() - 1.0).abs() < 2e-7);
+    }
+    Ok(())
+}
