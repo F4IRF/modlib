@@ -16,8 +16,8 @@ use crate::{Block, Complex32, ConfigError};
 pub struct SnrEstimator {
     length: usize,
     count: usize,
-    second: f64,
-    fourth: f64,
+    mean: f64,
+    m2: f64,
 }
 
 impl SnrEstimator {
@@ -29,8 +29,8 @@ impl SnrEstimator {
         Ok(Self {
             length,
             count: 0,
-            second: 0.0,
-            fourth: 0.0,
+            mean: 0.0,
+            m2: 0.0,
         })
     }
 
@@ -56,9 +56,12 @@ impl SnrEstimator {
     }
 
     fn estimate(&self) -> Option<f64> {
-        let total = self.second / self.length as f64;
-        let signal = (2.0 * total * total - self.fourth / self.length as f64).sqrt();
-        snr_db(signal, total - signal)
+        // M4 - M2² is the variance of instantaneous power. Recover
+        // noise from the difference of squares to avoid cancellation
+        // when the signal accounts for almost all the received power.
+        let variance = self.m2 / self.length as f64;
+        let signal = (self.mean * self.mean - variance).sqrt();
+        snr_db(signal, variance / (self.mean + signal))
     }
 }
 
@@ -75,9 +78,11 @@ impl Block for SnrEstimator {
     fn process(&mut self, input: &[Complex32], out: &mut Vec<Option<f64>>) {
         for &x in input {
             let p = energy(x);
-            self.second += p;
-            self.fourth += p * p;
+            // Welford's online mean and sum of squared deviations.
             self.count += 1;
+            let delta = p - self.mean;
+            self.mean += delta / self.count as f64;
+            self.m2 += delta * (p - self.mean);
             if self.count == self.length {
                 out.push(self.estimate());
                 self.reset();
@@ -86,8 +91,8 @@ impl Block for SnrEstimator {
     }
     fn reset(&mut self) {
         self.count = 0;
-        self.second = 0.0;
-        self.fourth = 0.0;
+        self.mean = 0.0;
+        self.m2 = 0.0;
     }
 }
 
@@ -102,6 +107,19 @@ mod tests {
         assert_eq!(SnrEstimator::spectral(&[1.0, f64::NAN], 0..1), None);
         assert_eq!(SnrEstimator::spectral(&[1.0, 1.0], 0..1), None);
         assert_eq!(SnrEstimator::spectral(&[1.0, 31.0, 1.0], 1..2), Some(10.0));
+    }
+
+    #[test]
+    fn constant_power_and_nearly_noiseless_input() -> Result<(), ConfigError> {
+        let mut y = Vec::new();
+        let mut snr = SnrEstimator::new(1024)?;
+        let mut x = [Complex32::new(0.3, 0.1); 1024];
+        snr.process(&x, &mut y);
+        assert_eq!(y, [Some(f64::INFINITY)]);
+        x[100].re = f32::from_bits(x[100].re.to_bits() + 1);
+        snr.process(&x, &mut y);
+        assert!(y[1].is_some_and(|db| db.is_finite() && db > 140.0));
+        Ok(())
     }
 
     #[test]
