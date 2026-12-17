@@ -39,3 +39,6 @@ pub use agc::Agc;
 
 mod squelch;
 pub use squelch::Squelch;
+
+mod blanker;
+pub use blanker::NoiseBlanker;

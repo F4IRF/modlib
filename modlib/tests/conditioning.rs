@@ -43,3 +43,18 @@ fn gate_remembers_previous_state_inside_hysteresis_band() -> Result<(), ConfigEr
     );
     Ok(())
 }
+
+#[test]
+fn successive_impulses_extend_blanking_across_chunks() -> Result<(), ConfigError> {
+    let mut blanker = NoiseBlanker::new(1.0, 2)?;
+    let mut y = Vec::new();
+    let x = [0.5, 2.0, 0.5, 3.0, 0.5, 0.5, 0.5].map(|x| Complex32::new(x, 0.0));
+    for chunk in x.chunks(2) {
+        blanker.process(chunk, &mut y);
+    }
+    assert_eq!(
+        y.iter().map(|z| z.re).collect::<Vec<_>>(),
+        [0.5, 0.0, 0.0, 0.0, 0.0, 0.0, 0.5]
+    );
+    Ok(())
+}
