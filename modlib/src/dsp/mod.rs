@@ -33,3 +33,6 @@ pub use correlator::{Correlator, Detection};
 
 mod dc;
 pub use dc::DcBlocker;
+
+mod agc;
+pub use agc::Agc;

@@ -17,3 +17,16 @@ fn remove_complex_offset_and_retain_signal() -> Result<(), ConfigError> {
     assert!(tail.iter().all(|z| (z.norm() - 0.3).abs() < 0.0001));
     Ok(())
 }
+
+#[test]
+fn agc_recovers_faster_from_a_rise_than_a_fall() -> Result<(), ConfigError> {
+    let mut agc = Agc::new(SampleRate::new(1000)?, 0.5, 0.002, 0.05, 100.0)?;
+    let mut out = Vec::new();
+    for level in [0.1, 1.0, 0.1] {
+        agc.process(&[Complex32::new(0.0, level); 600], &mut out);
+        assert!((out.last().expect("samples").im - 0.5).abs() < 0.0001);
+    }
+    assert!((out[620].im - 0.5).abs() < 0.001);
+    assert!(out[1220].im < 0.1);
+    Ok(())
+}
