@@ -29,3 +29,7 @@ required-features = ["io"]
 [[test]]
 name = "spectrum"
 required-features = ["fft"]
+
+[[test]]
+name = "frontend"
+required-features = ["io"]
