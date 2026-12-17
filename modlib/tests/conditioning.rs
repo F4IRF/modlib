@@ -30,3 +30,16 @@ fn agc_recovers_faster_from_a_rise_than_a_fall() -> Result<(), ConfigError> {
     assert!(out[1220].im < 0.1);
     Ok(())
 }
+
+#[test]
+fn gate_remembers_previous_state_inside_hysteresis_band() -> Result<(), ConfigError> {
+    let mut gate = Squelch::new(SampleRate::new(1000)?, 0.00001, -10.0, -20.0)?;
+    let input = [0.2, 0.5, 0.2, 0.05, 0.2].map(|x| Complex32::new(x, 0.0));
+    let mut out = Vec::new();
+    gate.process(&input, &mut out);
+    assert_eq!(
+        out.iter().map(|z| z.re).collect::<Vec<_>>(),
+        [0.0, 0.5, 0.2, 0.0, 0.0]
+    );
+    Ok(())
+}

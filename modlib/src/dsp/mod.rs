@@ -36,3 +36,6 @@ pub use dc::DcBlocker;
 
 mod agc;
 pub use agc::Agc;
+
+mod squelch;
+pub use squelch::Squelch;

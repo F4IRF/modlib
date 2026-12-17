@@ -38,6 +38,7 @@ proptest! {
         let iq: Vec<_> = real.iter().zip(real.iter().rev()).map(|(&i,&q)| Complex32::new(i,q)).collect();
         let rate = SampleRate::new(48_000).expect("positive");
         check(Mixer::new(rate, 12_345.0).expect("offset"), &iq, &chunks);
+        check(Squelch::new(rate,0.0001,-3.0,-6.0).expect("gate"), &iq, &chunks);
         check(Agc::new(rate,0.5,0.001,0.01,20.0).expect("gain"), &iq, &chunks);
         check(DcBlocker::new(rate,20.0).expect("corner"), &iq, &chunks);
         check(Correlator::new(&[1.0_f32,-1.0,1.0],0.8).expect("reference"), &real, &chunks);
