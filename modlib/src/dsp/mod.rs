@@ -57,3 +57,6 @@ pub use cic::Cic;
 
 mod hilbert;
 pub use hilbert::Hilbert;
+
+mod goertzel;
+pub use goertzel::Goertzel;

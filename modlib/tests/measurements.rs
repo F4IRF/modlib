@@ -81,3 +81,20 @@ fn correlation_finds_rotated_reference_in_noise() -> Result<(), ConfigError> {
     assert_eq!(hits[0].start, 1234);
     Ok(())
 }
+
+#[test]
+fn goertzel_separates_dtmf_tones() -> Result<(), ConfigError> {
+    use modlib::dsp::Goertzel;
+    let x: Vec<_> = (0..800)
+        .map(|n| {
+            let t = std::f64::consts::TAU * f64::from(n) / 8000.0;
+            ((697.0 * t).cos() + 0.5 * (1209.0 * t).cos()) as f32
+        })
+        .collect();
+    for (hz, expected) in [(697.0, 0.25), (1209.0, 0.0625), (770.0, 0.0), (1336.0, 0.0)] {
+        let mut out = Vec::new();
+        Goertzel::new(SampleRate::new(8000)?, hz, 800)?.process(&x, &mut out);
+        assert!((out[0] - expected).abs() < 0.005, "{hz}, {}", out[0]);
+    }
+    Ok(())
+}
