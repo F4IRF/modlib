@@ -38,6 +38,7 @@ proptest! {
         let iq: Vec<_> = real.iter().zip(real.iter().rev()).map(|(&i,&q)| Complex32::new(i,q)).collect();
         let rate = SampleRate::new(48_000).expect("positive");
         check(Mixer::new(rate, 12_345.0).expect("offset"), &iq, &chunks);
+        #[cfg(feature="fft")] check(Fft::new(17).expect("length"), &iq, &chunks);
         check(Resampler::fractional(1.0001).expect("ratio"), &iq, &chunks);
         check(Resampler::new(2,5).expect("ratio"), &real, &chunks);
         check(Resampler::new(3,2).expect("ratio"), &iq, &chunks);

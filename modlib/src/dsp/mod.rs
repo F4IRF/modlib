@@ -11,3 +11,8 @@ pub use fir::{Fir, FirDecimator, Sample};
 
 mod resample;
 pub use resample::Resampler;
+
+#[cfg(feature = "fft")]
+mod fft;
+#[cfg(feature = "fft")]
+pub use fft::Fft;

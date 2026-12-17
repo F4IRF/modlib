@@ -12,11 +12,12 @@ workspace = true
 [features]
 default = []
 io = []
-fft = []
+fft = ["dep:rustfft"]
 sim = []
 
 [dependencies]
 num-complex = "0.4.6"
+rustfft = { version = "6.4", optional = true }
 
 [dev-dependencies]
 proptest = { version = "1.9", default-features = false, features = ["std"] }
@@ -24,3 +25,7 @@ proptest = { version = "1.9", default-features = false, features = ["std"] }
 [[test]]
 name = "iq"
 required-features = ["io"]
+
+[[test]]
+name = "spectrum"
+required-features = ["fft"]
