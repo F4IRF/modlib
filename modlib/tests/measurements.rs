@@ -54,3 +54,30 @@ fn spectral_snr_from_welch() -> Result<(), ConfigError> {
     }
     Ok(())
 }
+
+#[test]
+fn correlation_finds_rotated_reference_in_noise() -> Result<(), ConfigError> {
+    use modlib::dsp::Correlator;
+    let mut noise: Vec<_> = noisy_carrier(10.0)
+        .into_iter()
+        .take(5000)
+        .map(|x| x - 1.0)
+        .collect();
+    let reference: Vec<_> = (0..63)
+        .map(|n| Complex32::from_polar(1.0, std::f32::consts::PI * (n * (n + 1)) as f32 / 63.0))
+        .collect();
+    let mut detector = Correlator::new(&reference, 0.9)?;
+    let mut hits = Vec::new();
+    detector.process(&noise, &mut hits);
+    assert!(hits.is_empty());
+    detector.reset();
+    for (&x, y) in reference.iter().zip(&mut noise[1234..]) {
+        *y += x * Complex32::new(0.0, -1.5);
+    }
+    for chunk in noise.chunks(37) {
+        detector.process(chunk, &mut hits);
+    }
+    assert_eq!(hits.len(), 1);
+    assert_eq!(hits[0].start, 1234);
+    Ok(())
+}

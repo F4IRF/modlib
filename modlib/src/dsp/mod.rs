@@ -27,3 +27,6 @@ pub use power::PowerMeter;
 
 mod snr;
 pub use snr::SnrEstimator;
+
+mod correlator;
+pub use correlator::{Correlator, Detection};
