@@ -8,3 +8,6 @@ pub mod firdes;
 
 mod fir;
 pub use fir::{Fir, FirDecimator, Sample};
+
+mod resample;
+pub use resample::Resampler;

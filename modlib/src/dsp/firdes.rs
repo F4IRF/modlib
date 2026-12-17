@@ -66,7 +66,7 @@ impl Window {
     }
 }
 
-fn sinc(x: f64) -> f64 {
+pub(super) fn sinc(x: f64) -> f64 {
     if x == 0.0 {
         1.0
     } else {
