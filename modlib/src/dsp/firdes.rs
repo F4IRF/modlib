@@ -188,11 +188,26 @@ fn pulse(span: usize, sps: usize, shape: impl Fn(f64) -> f64) -> Result<Vec<f32>
     prototype(len, Window::Rectangular, |n| shape(n / sps as f64))
 }
 
+/// Unity-DC Gaussian pulse with half-power bandwidth B and symbol time T.
+/// The positive BT product must place B below Nyquist. As for [rrc], use
+/// at least two samples per symbol and an even span × sps.
+pub fn gaussian(span: usize, sps: usize, bt: f64) -> Result<Vec<f32>, ConfigError> {
+    if !(0.0 < bt && bt < sps as f64 / 2.0) {
+        return Err(ConfigError("bandwidth-time product"));
+    }
+    let taps = pulse(span, sps, |t| {
+        (-(PI * bt * t).powi(2) * 2.0 / std::f64::consts::LN_2).exp()
+    })?;
+    let dc = taps.iter().map(|&h| f64::from(h)).sum();
+    normalize(taps, dc)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
     #[test]
     fn window_bounds_and_symmetry() -> Result<(), ConfigError> {
+        assert!(gaussian(4, 8, f64::INFINITY).is_err());
         assert!(rrc(4, 1, 0.2).is_err());
         assert!(rrc(4, 8, 1.01).is_err());
         assert!(rrc(usize::MAX, 8, 0.2).is_err());

@@ -63,3 +63,13 @@ fn matched_rrc_has_negligible_inter_symbol_interference() -> Result<(), ConfigEr
     assert!(rrc(8, 4, 0.0)?[12].abs() < 1e-6);
     Ok(())
 }
+
+#[test]
+fn gaussian_bandwidth_is_half_power() -> Result<(), ConfigError> {
+    for bt in [0.3, 0.4, 0.5] {
+        let h = gaussian(6, 8, bt)?;
+        assert!((gain(&h, 0.0) - 1.0).abs() < 1e-6);
+        assert!((gain(&h, bt / 8.0).powi(2) - 0.5).abs() < 1e-5);
+    }
+    Ok(())
+}
