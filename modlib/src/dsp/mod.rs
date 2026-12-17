@@ -24,3 +24,6 @@ pub use spectrum::Spectrum;
 
 mod power;
 pub use power::PowerMeter;
+
+mod snr;
+pub use snr::SnrEstimator;
