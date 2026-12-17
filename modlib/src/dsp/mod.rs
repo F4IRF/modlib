@@ -42,3 +42,6 @@ pub use squelch::Squelch;
 
 mod blanker;
 pub use blanker::NoiseBlanker;
+
+mod afc;
+pub use afc::Afc;

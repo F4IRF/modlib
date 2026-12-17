@@ -58,3 +58,22 @@ fn successive_impulses_extend_blanking_across_chunks() -> Result<(), ConfigError
     );
     Ok(())
 }
+
+#[test]
+fn acquisition_then_mixing_removes_signed_offset() -> Result<(), ConfigError> {
+    let fs = SampleRate::new(48000)?;
+    for offset in [-3567.25, 1234.125] {
+        let signal: Vec<_> = (0..2000)
+            .map(|n| {
+                let (s, c) = (std::f64::consts::TAU * offset * f64::from(n) / 48000.0).sin_cos();
+                Complex32::new(c as f32, s as f32)
+            })
+            .collect();
+        let mut estimates = Vec::new();
+        Afc::new(fs, signal.len())?.process(&signal, &mut estimates);
+        let mut baseband = Vec::new();
+        Mixer::new(fs, estimates[0].expect("tone"))?.process(&signal, &mut baseband);
+        assert!(baseband.iter().all(|z| (*z - 1.0).norm() < 1e-5));
+    }
+    Ok(())
+}
