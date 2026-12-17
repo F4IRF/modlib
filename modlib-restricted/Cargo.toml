@@ -1,0 +1,13 @@
+[package]
+name = "modlib-restricted"
+version = "0.1.0"
+publish = false
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+modlib = { path = "../modlib", version = "0.1.0" }
