@@ -34,3 +34,18 @@ fn low_pass_masks() -> Result<(), ConfigError> {
     }
     Ok(())
 }
+
+#[test]
+fn band_pass_rejects_both_adjacent_channels() -> Result<(), ConfigError> {
+    let h = band_pass(151, 0.12, 0.23, Window::Blackman)?;
+    for n in 0..=500 {
+        let f = f64::from(n) / 1000.0;
+        if (0.15..=0.20).contains(&f) {
+            assert!((gain(&h, f) - 1.0).abs() < 0.001);
+        }
+        if !(0.09..=0.26).contains(&f) {
+            assert!(gain(&h, f) < 0.0002);
+        }
+    }
+    Ok(())
+}

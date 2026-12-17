@@ -141,11 +141,28 @@ pub fn kaiser_low_pass(
     low_pass(order.saturating_add(1) | 1, cutoff, Window::Kaiser(beta))
 }
 
+/// Windowed band-pass with unity gain at the center between the two
+/// transition midpoints, in cycles per sample. Both edges must lie in (0, 0.5).
+pub fn band_pass(len: usize, low: f64, high: f64, window: Window) -> Result<Vec<f32>, ConfigError> {
+    if !(0.0 < low && low < high && high < 0.5) {
+        return Err(ConfigError("band edges"));
+    }
+    let center = PI * (high + low);
+    let taps = prototype(len, window, |n| sinc((high - low) * n) * (center * n).cos())?;
+    let gain = taps
+        .iter()
+        .enumerate()
+        .map(|(n, &h)| f64::from(h) * (center * n.abs_diff(len / 2) as f64).cos())
+        .sum();
+    normalize(taps, gain)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
     #[test]
     fn window_bounds_and_symmetry() -> Result<(), ConfigError> {
+        assert!(band_pass(31, 0.2, 0.1, Window::Blackman).is_err());
         for window in [
             Window::Rectangular,
             Window::Hamming,
