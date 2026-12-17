@@ -15,6 +15,9 @@ use std::{fmt, num::NonZeroU32};
 
 pub use num_complex::Complex32;
 
+#[cfg(feature = "io")]
+pub mod io;
+
 /// A configuration error identifying the invalid parameter.
 ///
 /// ```

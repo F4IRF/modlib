@@ -20,3 +20,7 @@ num-complex = "0.4.6"
 
 [dev-dependencies]
 proptest = { version = "1.9", default-features = false, features = ["std"] }
+
+[[test]]
+name = "iq"
+required-features = ["io"]
