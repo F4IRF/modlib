@@ -91,3 +91,22 @@ fn filter_a_two_tone_channel() -> Result<(), ConfigError> {
     }
     Ok(())
 }
+
+#[test]
+fn decimation_matches_direct_filtering_and_rejects_alias() -> Result<(), ConfigError> {
+    use modlib::{
+        Block,
+        dsp::{Fir, FirDecimator},
+    };
+    let h = low_pass(129, 0.09, Window::Blackman)?;
+    let input: Vec<_> = (0..2001).map(|n| tone(n, 0.02) + tone(n, 0.27)).collect();
+    let mut full = Vec::new();
+    Fir::new(&h)?.process(&input, &mut full);
+    let mut out = Vec::new();
+    FirDecimator::new(4, &h)?.process(&input, &mut out);
+    assert!(out.iter().eq(full.iter().step_by(4)));
+    for (n, &x) in out.iter().enumerate().skip(32) {
+        assert!((x - tone(n * 4 - 64, 0.02)).norm() < 0.0001);
+    }
+    Ok(())
+}

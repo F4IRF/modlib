@@ -7,4 +7,4 @@ pub use mixer::Mixer;
 pub mod firdes;
 
 mod fir;
-pub use fir::{Fir, Sample};
+pub use fir::{Fir, FirDecimator, Sample};

@@ -38,6 +38,7 @@ proptest! {
         let iq: Vec<_> = real.iter().zip(real.iter().rev()).map(|(&i,&q)| Complex32::new(i,q)).collect();
         let rate = SampleRate::new(48_000).expect("positive");
         check(Mixer::new(rate, 12_345.0).expect("offset"), &iq, &chunks);
+        check(FirDecimator::new(4,&[0.3,-0.2,0.1]).expect("finite"), &iq, &chunks);
         check(Fir::new(&[0.3,-0.2,0.1]).expect("finite"), &iq, &chunks);
         check(Fir::new(&[0.3,-0.2,0.1]).expect("finite"), &real, &chunks);
     }
