@@ -38,6 +38,7 @@ proptest! {
         let iq: Vec<_> = real.iter().zip(real.iter().rev()).map(|(&i,&q)| Complex32::new(i,q)).collect();
         let rate = SampleRate::new(48_000).expect("positive");
         check(Mixer::new(rate, 12_345.0).expect("offset"), &iq, &chunks);
+        check(Biquad::new([0.3,0.2,0.1],[-0.2,0.1]).expect("stable"), &real, &chunks);
         check(IqCorrection::new(1.1,-0.05).expect("calibration"), &iq, &chunks);
         check(Afc::new(rate,32).expect("length"), &iq, &chunks);
         check(NoiseBlanker::new(1.0,2).expect("limit"), &iq, &chunks);

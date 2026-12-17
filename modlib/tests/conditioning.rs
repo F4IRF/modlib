@@ -95,3 +95,16 @@ fn iq_calibration_restores_the_unit_circle() -> Result<(), ConfigError> {
     }
     Ok(())
 }
+
+#[test]
+fn fm_deemphasis_matches_rc_step_response() -> Result<(), ConfigError> {
+    for tau in [50e-6, 75e-6] {
+        let mut y = Vec::new();
+        Biquad::deemphasis(SampleRate::new(48000)?, tau)?.process(&[1.0_f32; 64], &mut y);
+        for (n, &level) in y.iter().enumerate() {
+            let expected = 1.0 - (-((n + 1) as f64) / (48000.0 * tau)).exp();
+            assert!((f64::from(level) - expected).abs() < 3e-7);
+        }
+    }
+    Ok(())
+}

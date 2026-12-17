@@ -48,3 +48,6 @@ pub use afc::Afc;
 
 mod iq_correction;
 pub use iq_correction::IqCorrection;
+
+mod biquad;
+pub use biquad::Biquad;
