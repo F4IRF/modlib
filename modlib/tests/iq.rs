@@ -35,3 +35,21 @@ proptest! {
         }
     }
 }
+
+#[test]
+fn every_integer_code_round_trips() -> std::io::Result<()> {
+    for format in [Cu8, Cs8, Cs16(Little), Cs16(Big)] {
+        let raw: Vec<_> = (0..=u16::MAX)
+            .flat_map(|i| {
+                let [a, b] = i.to_le_bytes();
+                [a, b, !a, !b]
+            })
+            .collect();
+        let mut samples = Vec::new();
+        format.decode(&raw, &mut samples)?;
+        let mut output = Vec::new();
+        format.encode(&samples, &mut output);
+        assert!(raw == output, "round trip failed for {format:?}");
+    }
+    Ok(())
+}
