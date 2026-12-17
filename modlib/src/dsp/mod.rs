@@ -30,3 +30,6 @@ pub use snr::SnrEstimator;
 
 mod correlator;
 pub use correlator::{Correlator, Detection};
+
+mod dc;
+pub use dc::DcBlocker;
