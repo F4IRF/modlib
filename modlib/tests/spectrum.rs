@@ -45,3 +45,35 @@ fn welch_calibration_and_overlap() -> Result<(), ConfigError> {
     }
     Ok(())
 }
+
+#[test]
+fn polyphase_bank_separates_signed_channels_and_retains_modulation() -> Result<(), ConfigError> {
+    use modlib::dsp::Channelizer;
+    for m in [7, 8] {
+        let mut x = tone(2.1, m, 128);
+        for (z, w) in x.iter_mut().zip(tone(-1.0, m, 128)) {
+            *z += w * 0.25;
+        }
+        let mut out = Vec::new();
+        Channelizer::new(m, 24)?.process(&x, &mut out);
+        let mut previous = None;
+        for frame in out.chunks_exact(m).skip(25) {
+            for (k, z) in frame.iter().enumerate() {
+                let expected = if k == 2 {
+                    1.0
+                } else if k == m - 1 {
+                    0.25
+                } else {
+                    0.0
+                };
+                assert!((z.norm() - expected).abs() < 0.0002, "M={m} k={k}: {z}");
+            }
+            if let Some(last) = previous {
+                let step: Complex32 = frame[2] / last;
+                assert!((step.arg() - 0.1 * std::f32::consts::TAU).abs() < 0.0001);
+            }
+            previous = Some(frame[2]);
+        }
+    }
+    Ok(())
+}

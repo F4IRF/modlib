@@ -38,6 +38,7 @@ proptest! {
         let iq: Vec<_> = real.iter().zip(real.iter().rev()).map(|(&i,&q)| Complex32::new(i,q)).collect();
         let rate = SampleRate::new(48_000).expect("positive");
         check(Mixer::new(rate, 12_345.0).expect("offset"), &iq, &chunks);
+        #[cfg(feature="fft")] check(Channelizer::new(5,9).expect("bank"), &iq, &chunks);
         check(Goertzel::new(rate,1209.0,32).expect("tone"), &real, &chunks);
         check(Hilbert::new(31).expect("length"), &real, &chunks);
         check(Cic::new(7,3).expect("factor"), &iq, &chunks);

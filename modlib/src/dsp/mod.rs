@@ -60,3 +60,8 @@ pub use hilbert::Hilbert;
 
 mod goertzel;
 pub use goertzel::Goertzel;
+
+#[cfg(feature = "fft")]
+mod channelizer;
+#[cfg(feature = "fft")]
+pub use channelizer::Channelizer;
