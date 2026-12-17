@@ -127,3 +127,19 @@ fn compensated_cic_rejects_an_image_and_limits_droop() -> Result<(), ConfigError
     }
     Ok(())
 }
+
+#[test]
+fn hilbert_produces_a_positive_frequency_analytic_signal() -> Result<(), ConfigError> {
+    use modlib::{Block, dsp::Hilbert};
+    let mut hilbert = Hilbert::new(127)?;
+    for f in [0.05, 0.15, 0.3, 0.45] {
+        let x: Vec<_> = (0..1000).map(|n| tone(n, f).re).collect();
+        let mut y = Vec::new();
+        hilbert.process(&x, &mut y);
+        for (n, &z) in y.iter().enumerate().skip(126) {
+            assert!((z - tone(n - 63, f)).norm() < 0.0002);
+        }
+        hilbert.reset();
+    }
+    Ok(())
+}

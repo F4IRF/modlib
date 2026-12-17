@@ -54,3 +54,6 @@ pub use biquad::Biquad;
 
 mod cic;
 pub use cic::Cic;
+
+mod hilbert;
+pub use hilbert::Hilbert;
