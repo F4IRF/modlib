@@ -2,3 +2,5 @@
 
 mod nco;
 pub use nco::Nco;
+mod mixer;
+pub use mixer::Mixer;

@@ -1,5 +1,5 @@
 //! Shared streaming contract, exercised with reproducible random partitions.
-use modlib::Block;
+use modlib::{Block, Complex32, SampleRate, dsp::*};
 use proptest::prelude::*;
 use proptest::test_runner::RngSeed;
 
@@ -27,24 +27,6 @@ where
     assert_eq!(&output[..reference.len()], reference);
 }
 
-struct Accumulator(i32);
-
-impl Block for Accumulator {
-    type In = i16;
-    type Out = i32;
-
-    fn process(&mut self, input: &[i16], out: &mut Vec<i32>) {
-        out.extend(input.iter().map(|&x| {
-            self.0 += i32::from(x);
-            self.0
-        }));
-    }
-
-    fn reset(&mut self) {
-        self.0 = 0;
-    }
-}
-
 proptest! {
     #![proptest_config(ProptestConfig {
         cases: 64, rng_seed: RngSeed::Fixed(0x5eed), ..ProptestConfig::default()
@@ -52,6 +34,9 @@ proptest! {
     #[test]
     fn streaming_contract(samples in prop::collection::vec(any::<i16>(), 0..400),
                           chunks in prop::collection::vec(0usize..32, 1..40)) {
-        check(Accumulator(0), &samples, &chunks);
+        let real: Vec<_> = samples.iter().map(|&x| f32::from(x)/32768.0).collect();
+        let iq: Vec<_> = real.iter().zip(real.iter().rev()).map(|(&i,&q)| Complex32::new(i,q)).collect();
+        let rate = SampleRate::new(48_000).expect("positive");
+        check(Mixer::new(rate, 12_345.0).expect("offset"), &iq, &chunks);
     }
 }
