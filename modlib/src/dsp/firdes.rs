@@ -157,11 +157,45 @@ pub fn band_pass(len: usize, low: f64, high: f64, window: Window) -> Result<Vec<
     normalize(taps, gain)
 }
 
+/// Unit-energy root-raised-cosine pulse. `span` is the full duration in
+/// symbols. The length is span × samples per symbol + 1 and must be odd.
+/// The roll-off lies in [0, 1]. Zero roll-off reduces to sinc.
+pub fn rrc(span: usize, sps: usize, rolloff: f64) -> Result<Vec<f32>, ConfigError> {
+    if !(0.0..=1.0).contains(&rolloff) {
+        return Err(ConfigError("roll-off"));
+    }
+    let a = rolloff;
+    let taps = pulse(span, sps, |t| {
+        if t == 0.0 {
+            return 1.0 + a * (4.0 / PI - 1.0);
+        }
+        let x = 4.0 * a * t;
+        if (x - 1.0).abs() < 1e-8 {
+            let (s, c) = (PI * t).sin_cos();
+            return a / std::f64::consts::SQRT_2 * ((1.0 + 2.0 / PI) * s + (1.0 - 2.0 / PI) * c);
+        }
+        ((PI * t * (1.0 - a)).sin() + x * (PI * t * (1.0 + a)).cos()) / (PI * t * (1.0 - x * x))
+    })?;
+    let energy = taps.iter().map(|&h| f64::from(h).powi(2)).sum::<f64>();
+    normalize(taps, energy.sqrt())
+}
+
+fn pulse(span: usize, sps: usize, shape: impl Fn(f64) -> f64) -> Result<Vec<f32>, ConfigError> {
+    if sps < 2 {
+        return Err(ConfigError("samples per symbol"));
+    }
+    let len = span.saturating_mul(sps).saturating_add(1);
+    prototype(len, Window::Rectangular, |n| shape(n / sps as f64))
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
     #[test]
     fn window_bounds_and_symmetry() -> Result<(), ConfigError> {
+        assert!(rrc(4, 1, 0.2).is_err());
+        assert!(rrc(4, 8, 1.01).is_err());
+        assert!(rrc(usize::MAX, 8, 0.2).is_err());
         assert!(band_pass(31, 0.2, 0.1, Window::Blackman).is_err());
         for window in [
             Window::Rectangular,

@@ -49,3 +49,17 @@ fn band_pass_rejects_both_adjacent_channels() -> Result<(), ConfigError> {
     }
     Ok(())
 }
+
+#[test]
+fn matched_rrc_has_negligible_inter_symbol_interference() -> Result<(), ConfigError> {
+    for alpha in [0.2, 0.25, 0.35, 1.0] {
+        let h = rrc(32, 8, alpha)?;
+        assert!((h.iter().map(|x| x * x).sum::<f32>() - 1.0).abs() < 1e-6);
+        for lag in (8..=96).step_by(8) {
+            let isi = h.iter().zip(&h[lag..]).map(|(a, b)| a * b).sum::<f32>();
+            assert!(isi.abs() < 0.001, "{alpha} {lag} {isi}");
+        }
+    }
+    assert!(rrc(8, 4, 0.0)?[12].abs() < 1e-6);
+    Ok(())
+}
