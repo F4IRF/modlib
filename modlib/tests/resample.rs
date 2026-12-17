@@ -41,3 +41,11 @@ fn rational_clocks() -> Result<(), ConfigError> {
     }
     Ok(())
 }
+
+#[test]
+fn fractional_clock() -> Result<(), ConfigError> {
+    for ratio in [2.0_f64.sqrt(), 0.999_912_5, 0.424_242_1] {
+        check_tone(Resampler::fractional(ratio)?, ratio);
+    }
+    Ok(())
+}

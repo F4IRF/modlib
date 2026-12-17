@@ -33,6 +33,17 @@ impl<T: Sample> Resampler<T> {
         Self::build(u64::from(up), u64::from(down))
     }
 
+    /// Approximates an arbitrary output/input ratio in [1/256, 256]
+    /// to the nearest multiple of 2⁻⁴⁴. The clock uses integer arithmetic
+    /// after construction, including across chunk boundaries.
+    pub fn fractional(ratio: f64) -> Result<Self, ConfigError> {
+        if !(1.0 / 256.0..=256.0).contains(&ratio) {
+            return Err(ConfigError("resampling ratio"));
+        }
+        const SCALE: u64 = 1 << 44;
+        Self::build((ratio * SCALE as f64).round() as u64, SCALE)
+    }
+
     fn build(up: u64, down: u64) -> Result<Self, ConfigError> {
         let ratio = up as f64 / down as f64;
         if !(1.0 / 256.0..=256.0).contains(&ratio) {
@@ -51,7 +62,7 @@ impl<T: Sample> Resampler<T> {
         let mut phases = Vec::new();
         for p in 0..=count {
             let frac = p as f64 / count as f64;
-            let mut taps: Vec<_> = window
+            let taps: Vec<_> = window
                 .iter()
                 .enumerate()
                 .map(|(k, &w)| {
@@ -60,7 +71,7 @@ impl<T: Sample> Resampler<T> {
                 })
                 .collect();
             let gain: f64 = taps.iter().sum();
-            phases.push(taps.drain(..).map(|h| (h / gain) as f32).collect());
+            phases.push(taps.into_iter().map(|h| (h / gain) as f32).collect());
         }
         Ok(Self {
             history: History::new(len),
@@ -115,6 +126,9 @@ mod tests {
     use super::*;
     #[test]
     fn ratio_limits_and_lengths() -> Result<(), ConfigError> {
+        for bad in [f64::NAN, f64::INFINITY, 0.0, -0.5] {
+            assert!(Resampler::<f32>::fractional(bad).is_err());
+        }
         for (l, m) in [(0, 1), (1, 0), (0, 0), (257, 1), (1, 257)] {
             assert!(Resampler::<f32>::new(l, m).is_err());
         }
