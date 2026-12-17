@@ -7,7 +7,10 @@ use crate::{Block, Complex32, ConfigError, SampleRate};
 /// use modlib::{Block, Complex32, SampleRate, dsp::Mixer};
 /// let mut rx = Mixer::new(SampleRate::new(8_000)?, 2_000.0)?;
 /// let mut out = Vec::new();
-/// rx.process(&[Complex32::new(1.0,0.0), Complex32::new(0.0,1.0)], &mut out);
+/// rx.process(
+///     &[Complex32::new(1.0, 0.0), Complex32::new(0.0, 1.0)],
+///     &mut out,
+/// );
 /// assert_eq!(out[1].re, 1.0);
 /// # Ok::<(), modlib::ConfigError>(())
 /// ```

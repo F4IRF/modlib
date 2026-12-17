@@ -7,10 +7,10 @@ use std::f64::consts::PI;
 /// at odd n and zero at even n. Rejection deteriorates near DC and Nyquist.
 ///
 /// ```
-/// use modlib::{Block,dsp::Hilbert};
-/// let mut y=Vec::new();
-/// Hilbert::new(63)?.process(&[1.0;64],&mut y);
-/// assert_eq!(y[31].re,1.0);
+/// use modlib::{Block, dsp::Hilbert};
+/// let mut y = Vec::new();
+/// Hilbert::new(63)?.process(&[1.0; 64], &mut y);
+/// assert_eq!(y[31].re, 1.0);
 /// # Ok::<(), modlib::ConfigError>(())
 /// ```
 pub struct Hilbert {

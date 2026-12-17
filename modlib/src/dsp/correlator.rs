@@ -6,7 +6,10 @@ use num_complex::Complex64;
 ///
 /// ```
 /// use modlib::dsp::Detection;
-/// let hit = Detection {start: 23, score: 0.96};
+/// let hit = Detection {
+///     start: 23,
+///     score: 0.96,
+/// };
 /// assert!(hit.score > 0.9);
 /// ```
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -22,10 +25,10 @@ pub struct Detection {
 /// complete window reaching the threshold, including overlapping matches.
 ///
 /// ```
-/// use modlib::{Block,dsp::Correlator};
-/// let mut hits=Vec::new();
-/// Correlator::new(&[1.0_f32,-1.0],0.99)?.process(&[0.0,2.0,-2.0],&mut hits);
-/// assert_eq!(hits[0].start,1);
+/// use modlib::{Block, dsp::Correlator};
+/// let mut hits = Vec::new();
+/// Correlator::new(&[1.0_f32, -1.0], 0.99)?.process(&[0.0, 2.0, -2.0], &mut hits);
+/// assert_eq!(hits[0].start, 1);
 /// # Ok::<(), modlib::ConfigError>(())
 /// ```
 pub struct Correlator<T> {

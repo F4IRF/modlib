@@ -11,11 +11,11 @@ use crate::{Block, ConfigError};
 /// band. A bounded bank interpolates adjacent phases for large L.
 ///
 /// ```
-/// use modlib::{Block,dsp::Resampler};
-/// let mut r = Resampler::new(160,147)?;
+/// use modlib::{Block, dsp::Resampler};
+/// let mut r = Resampler::new(160, 147)?;
 /// let mut out = Vec::new();
-/// r.process(&[0.0_f32;441], &mut out);
-/// assert_eq!(out.len(),480);
+/// r.process(&[0.0_f32; 441], &mut out);
+/// assert_eq!(out.len(), 480);
 /// # Ok::<(), modlib::ConfigError>(())
 /// ```
 pub struct Resampler<T> {

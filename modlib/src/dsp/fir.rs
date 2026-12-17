@@ -6,7 +6,9 @@ use std::ops::{Add, Mul, Sub};
 ///
 /// ```
 /// use modlib::dsp::Sample;
-/// fn half<T: Sample>(x: T) -> T { x * 0.5 }
+/// fn half<T: Sample>(x: T) -> T {
+///     x * 0.5
+/// }
 /// assert_eq!(half(0.5_f32), 0.25);
 /// ```
 pub trait Sample:
@@ -61,7 +63,7 @@ pub(super) fn fir_dot<T: Sample>(taps: &[f32], samples: &[T]) -> T {
 /// the current sample. Feed zeros explicitly to drain the tail.
 ///
 /// ```
-/// use modlib::{Block,dsp::Fir};
+/// use modlib::{Block, dsp::Fir};
 /// let mut fir = Fir::new(&[0.5, 0.5])?;
 /// let mut out = Vec::new();
 /// fir.process(&[2.0, 4.0, 0.0], &mut out);

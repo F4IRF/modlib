@@ -7,10 +7,10 @@ use std::f64::consts::TAU;
 /// Non-finite input clears the state and emits zero.
 ///
 /// ```
-/// use modlib::{Block,SampleRate,dsp::DcBlocker};
-/// let mut y=Vec::new();
-/// DcBlocker::new(SampleRate::new(48000)?,50.0)?.process(&[1.0;2048],&mut y);
-/// assert!(y[2047]<0.001);
+/// use modlib::{Block, SampleRate, dsp::DcBlocker};
+/// let mut y = Vec::new();
+/// DcBlocker::new(SampleRate::new(48000)?, 50.0)?.process(&[1.0; 2048], &mut y);
+/// assert!(y[2047] < 0.001);
 /// # Ok::<(), modlib::ConfigError>(())
 /// ```
 pub struct DcBlocker<T> {

@@ -7,7 +7,7 @@ const TURN: f64 = 18446744073709551616.0; // 2^64
 /// The first sample has zero phase. Retuning preserves the current phase.
 ///
 /// ```
-/// use modlib::{dsp::Nco, SampleRate};
+/// use modlib::{SampleRate, dsp::Nco};
 /// let mut tone = Nco::new(SampleRate::new(8_000)?, 2_000.0)?;
 /// assert_eq!(tone.next_sample().re, 1.0);
 /// assert_eq!(tone.next_sample().im, 1.0);

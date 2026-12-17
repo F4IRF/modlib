@@ -7,10 +7,10 @@ use std::sync::Arc;
 /// appends each complete transform as N consecutive complex bins.
 ///
 /// ```
-/// use modlib::{Block,Complex32,dsp::Fft};
+/// use modlib::{Block, Complex32, dsp::Fft};
 /// let mut bins = Vec::new();
-/// Fft::new(8)?.process(&[Complex32::new(1.0,0.0);8], &mut bins);
-/// assert_eq!(bins[0].re,8.0);
+/// Fft::new(8)?.process(&[Complex32::new(1.0, 0.0); 8], &mut bins);
+/// assert_eq!(bins[0].re, 8.0);
 /// # Ok::<(), modlib::ConfigError>(())
 /// ```
 pub struct Fft {

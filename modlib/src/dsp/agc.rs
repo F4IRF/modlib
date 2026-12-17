@@ -6,11 +6,11 @@ use crate::{Block, Complex32, ConfigError, SampleRate};
 /// Non-finite samples are muted without changing the level estimate.
 ///
 /// ```
-/// use modlib::{Block,Complex32,SampleRate,dsp::Agc};
-/// let mut y=Vec::new();
-/// let mut agc=Agc::new(SampleRate::new(48000)?,0.5,0.001,0.1,100.0)?;
-/// agc.process(&[Complex32::new(0.125,0.0)],&mut y);
-/// assert_eq!(y[0].re,0.5);
+/// use modlib::{Block, Complex32, SampleRate, dsp::Agc};
+/// let mut y = Vec::new();
+/// let mut agc = Agc::new(SampleRate::new(48000)?, 0.5, 0.001, 0.1, 100.0)?;
+/// agc.process(&[Complex32::new(0.125, 0.0)], &mut y);
+/// assert_eq!(y[0].re, 0.5);
 /// # Ok::<(), modlib::ConfigError>(())
 /// ```
 pub struct Agc {

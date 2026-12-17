@@ -9,11 +9,11 @@ use num_complex::Complex64;
 /// quadratic passband droop near DC. The first output follows R inputs.
 ///
 /// ```
-/// use modlib::{Block,Complex32,dsp::Cic};
-/// let mut y=Vec::new();
-/// Cic::new(32,3)?.process(&[Complex32::new(1.0,0.0);320],&mut y);
-/// assert_eq!(y.len(),10);
-/// assert!((y[9].re-1.0).abs()<1e-6);
+/// use modlib::{Block, Complex32, dsp::Cic};
+/// let mut y = Vec::new();
+/// Cic::new(32, 3)?.process(&[Complex32::new(1.0, 0.0); 320], &mut y);
+/// assert_eq!(y.len(), 10);
+/// assert!((y[9].re - 1.0).abs() < 1e-6);
 /// # Ok::<(), modlib::ConfigError>(())
 /// ```
 pub struct Cic {

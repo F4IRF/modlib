@@ -9,10 +9,11 @@ use std::f64::consts::TAU;
 /// result with [super::Mixer::tune].
 ///
 /// ```
-/// use modlib::{Block,Complex32,SampleRate,dsp::Afc};
-/// let mut y=Vec::new();
-/// Afc::new(SampleRate::new(48000)?,32)?.process(&[Complex32::new(1.0,0.0);32],&mut y);
-/// assert_eq!(y,[Some(0.0)]);
+/// use modlib::{Block, Complex32, SampleRate, dsp::Afc};
+/// let mut y = Vec::new();
+/// Afc::new(SampleRate::new(48000)?, 32)?
+///     .process(&[Complex32::new(1.0, 0.0); 32], &mut y);
+/// assert_eq!(y, [Some(0.0)]);
 /// # Ok::<(), modlib::ConfigError>(())
 /// ```
 pub struct Afc {

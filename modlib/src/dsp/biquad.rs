@@ -5,10 +5,10 @@ use crate::{Block, Complex32, ConfigError, SampleRate};
 /// on both audio and complex samples. Non-finite state is cleared to zero.
 ///
 /// ```
-/// use modlib::{Block,SampleRate,dsp::Biquad};
-/// let mut y=Vec::new();
-/// Biquad::deemphasis(SampleRate::new(48000)?,50e-6)?.process(&[1.0;100],&mut y);
-/// assert!(y[99]>0.99);
+/// use modlib::{Block, SampleRate, dsp::Biquad};
+/// let mut y = Vec::new();
+/// Biquad::deemphasis(SampleRate::new(48000)?, 50e-6)?.process(&[1.0; 100], &mut y);
+/// assert!(y[99] > 0.99);
 /// # Ok::<(), modlib::ConfigError>(())
 /// ```
 pub struct Biquad<T> {

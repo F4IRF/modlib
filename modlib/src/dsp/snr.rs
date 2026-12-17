@@ -7,10 +7,10 @@ use crate::{Block, Complex32, ConfigError};
 /// The estimator becomes unreliable at very low SNR.
 ///
 /// ```
-/// use modlib::{Block,Complex32,dsp::SnrEstimator};
-/// let mut out=Vec::new();
-/// SnrEstimator::new(256)?.process(&[Complex32::new(1.0,0.0);256],&mut out);
-/// assert_eq!(out,[Some(f64::INFINITY)]);
+/// use modlib::{Block, Complex32, dsp::SnrEstimator};
+/// let mut out = Vec::new();
+/// SnrEstimator::new(256)?.process(&[Complex32::new(1.0, 0.0); 256], &mut out);
+/// assert_eq!(out, [Some(f64::INFINITY)]);
 /// # Ok::<(), modlib::ConfigError>(())
 /// ```
 pub struct SnrEstimator {

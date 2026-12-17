@@ -6,11 +6,15 @@ use crate::{Block, Complex32, ConfigError, SampleRate};
 /// order. Multiply their sum by Fs/N to recover window-weighted mean power.
 ///
 /// ```
-/// use modlib::{Block,Complex32,SampleRate,dsp::{Spectrum,firdes::Window}};
-/// let mut welch = Spectrum::new(SampleRate::new(48000)?,256,128,4,Window::Hamming)?;
-/// let mut psd=Vec::new();
-/// welch.process(&[Complex32::default();640], &mut psd);
-/// assert_eq!(psd.len(),256);
+/// use modlib::{
+///     Block, Complex32, SampleRate,
+///     dsp::{Spectrum, firdes::Window},
+/// };
+/// let mut welch =
+///     Spectrum::new(SampleRate::new(48000)?, 256, 128, 4, Window::Hamming)?;
+/// let mut psd = Vec::new();
+/// welch.process(&[Complex32::default(); 640], &mut psd);
+/// assert_eq!(psd.len(), 256);
 /// # Ok::<(), modlib::ConfigError>(())
 /// ```
 pub struct Spectrum {

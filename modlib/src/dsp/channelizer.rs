@@ -11,10 +11,10 @@ use crate::{Block, Complex32, ConfigError};
 /// The low-pass prototype has a half-amplitude edge at ±Fs/(2M).
 ///
 /// ```
-/// use modlib::{Block,Complex32,dsp::Channelizer};
-/// let mut y=Vec::new();
-/// Channelizer::new(8,16)?.process(&[Complex32::default();80],&mut y);
-/// assert_eq!(y.chunks_exact(8).len(),10);
+/// use modlib::{Block, Complex32, dsp::Channelizer};
+/// let mut y = Vec::new();
+/// Channelizer::new(8, 16)?.process(&[Complex32::default(); 80], &mut y);
+/// assert_eq!(y.chunks_exact(8).len(), 10);
 /// # Ok::<(), modlib::ConfigError>(())
 /// ```
 pub struct Channelizer {

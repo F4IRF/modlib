@@ -5,10 +5,10 @@ use crate::{Block, Complex32, ConfigError};
 /// a configurable number of following samples. Non-finite values also trigger it.
 ///
 /// ```
-/// use modlib::{Block,Complex32,dsp::NoiseBlanker};
-/// let mut out=Vec::new();
-/// NoiseBlanker::new(1.0,0)?.process(&[Complex32::new(2.0,0.0)],&mut out);
-/// assert_eq!(out[0],Complex32::default());
+/// use modlib::{Block, Complex32, dsp::NoiseBlanker};
+/// let mut out = Vec::new();
+/// NoiseBlanker::new(1.0, 0)?.process(&[Complex32::new(2.0, 0.0)], &mut out);
+/// assert_eq!(out[0], Complex32::default());
 /// # Ok::<(), modlib::ConfigError>(())
 /// ```
 pub struct NoiseBlanker {

@@ -5,11 +5,11 @@ use crate::{Block, Complex32, ConfigError, SampleRate};
 /// and inserts zeros while closed to preserve timing.
 ///
 /// ```
-/// use modlib::{Block,Complex32,SampleRate,dsp::Squelch};
-/// let mut y=Vec::new();
-/// let mut gate=Squelch::new(SampleRate::new(48000)?,0.01,-35.0,-40.0)?;
-/// gate.process(&[Complex32::new(0.001,0.0)],&mut y);
-/// assert_eq!(y[0].re,0.0);
+/// use modlib::{Block, Complex32, SampleRate, dsp::Squelch};
+/// let mut y = Vec::new();
+/// let mut gate = Squelch::new(SampleRate::new(48000)?, 0.01, -35.0, -40.0)?;
+/// gate.process(&[Complex32::new(0.001, 0.0)], &mut y);
+/// assert_eq!(y[0].re, 0.0);
 /// # Ok::<(), modlib::ConfigError>(())
 /// ```
 pub struct Squelch {

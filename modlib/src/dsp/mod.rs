@@ -1,67 +1,62 @@
 //! Signal processing primitives for real and complex baseband streams.
-
-mod nco;
-pub use nco::Nco;
-mod mixer;
-pub use mixer::Mixer;
-pub mod firdes;
-
-mod fir;
-pub use fir::{Fir, FirDecimator, Sample};
-
-mod resample;
-pub use resample::Resampler;
-
-#[cfg(feature = "fft")]
-mod fft;
-#[cfg(feature = "fft")]
-pub use fft::Fft;
-
-#[cfg(feature = "fft")]
-mod spectrum;
-#[cfg(feature = "fft")]
-pub use spectrum::Spectrum;
-
-mod power;
-pub use power::PowerMeter;
-
-mod snr;
-pub use snr::SnrEstimator;
-
-mod correlator;
-pub use correlator::{Correlator, Detection};
-
-mod dc;
-pub use dc::DcBlocker;
-
-mod agc;
-pub use agc::Agc;
-
-mod squelch;
-pub use squelch::Squelch;
-
-mod blanker;
-pub use blanker::NoiseBlanker;
+//!
+//! A typical receiver removes the DC bias with [DcBlocker], selects a
+//! carrier with [Mixer], limits the bandwidth with [FirDecimator], adapts
+//! the sample rate with [Resampler] and stabilizes the level with [Agc].
+//! [Afc] estimates an offset to apply with [Mixer::tune].
+//!
+//! Constructors validate parameters before processing. Keep a block alive
+//! between calls to [crate::Block::process] to preserve its delay lines and
+//! sample clock. Reuse output vectors with `clear()` to retain capacity.
+//!
+//! The optional `fft` feature enables frame transforms, Welch spectra and
+//! polyphase channelization.
 
 mod afc;
-pub use afc::Afc;
-
-mod iq_correction;
-pub use iq_correction::IqCorrection;
-
+mod agc;
 mod biquad;
-pub use biquad::Biquad;
-
-mod cic;
-pub use cic::Cic;
-
-mod hilbert;
-pub use hilbert::Hilbert;
-
-mod goertzel;
-pub use goertzel::Goertzel;
-
+mod blanker;
 #[cfg(feature = "fft")]
 mod channelizer;
+mod cic;
+mod correlator;
+mod dc;
+#[cfg(feature = "fft")]
+mod fft;
+mod fir;
+pub mod firdes;
+mod goertzel;
+mod hilbert;
+mod iq_correction;
+mod mixer;
+mod nco;
+mod power;
+mod resample;
+mod snr;
+#[cfg(feature = "fft")]
+mod spectrum;
+mod squelch;
+
+pub use afc::Afc;
+pub use agc::Agc;
+pub use biquad::Biquad;
+pub use blanker::NoiseBlanker;
 #[cfg(feature = "fft")]
 pub use channelizer::Channelizer;
+pub use cic::Cic;
+pub use correlator::{Correlator, Detection};
+pub use dc::DcBlocker;
+#[cfg(feature = "fft")]
+pub use fft::Fft;
+pub use fir::{Fir, FirDecimator, Sample};
+pub use goertzel::Goertzel;
+pub use hilbert::Hilbert;
+pub use iq_correction::IqCorrection;
+pub use mixer::Mixer;
+pub use nco::Nco;
+pub use power::PowerMeter;
+pub use resample::Resampler;
+pub use snr::SnrEstimator;
+#[cfg(feature = "fft")]
+pub use spectrum::Spectrum;
+pub use squelch::Squelch;

@@ -4,10 +4,10 @@ use crate::{Block, Complex32, ConfigError};
 /// g × (Q cos θ + I sin θ) and the in-phase component is the reference.
 ///
 /// ```
-/// use modlib::{Block,Complex32,dsp::IqCorrection};
-/// let mut y=Vec::new();
-/// IqCorrection::new(2.0,0.0)?.process(&[Complex32::new(1.0,2.0)],&mut y);
-/// assert_eq!(y[0].im,1.0);
+/// use modlib::{Block, Complex32, dsp::IqCorrection};
+/// let mut y = Vec::new();
+/// IqCorrection::new(2.0, 0.0)?.process(&[Complex32::new(1.0, 2.0)], &mut y);
+/// assert_eq!(y[0].im, 1.0);
 /// # Ok::<(), modlib::ConfigError>(())
 /// ```
 pub struct IqCorrection {

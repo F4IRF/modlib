@@ -17,9 +17,9 @@ pub(super) fn smoothing(rate: SampleRate, seconds: f64) -> Result<f64, ConfigErr
 /// initializes the mean. Non-finite samples hold the previous value.
 ///
 /// ```
-/// use modlib::{Complex32,SampleRate,dsp::PowerMeter};
-/// let mut power = PowerMeter::new(SampleRate::new(48000)?,0.02)?;
-/// assert_eq!(power.update(Complex32::new(1.0,0.0)),0.0);
+/// use modlib::{Complex32, SampleRate, dsp::PowerMeter};
+/// let mut power = PowerMeter::new(SampleRate::new(48000)?, 0.02)?;
+/// assert_eq!(power.update(Complex32::new(1.0, 0.0)), 0.0);
 /// # Ok::<(), modlib::ConfigError>(())
 /// ```
 pub struct PowerMeter {

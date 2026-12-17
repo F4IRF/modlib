@@ -6,11 +6,11 @@ use std::f64::consts::TAU;
 /// Nyquist contributes 0.25 at its positive frequency.
 ///
 /// ```
-/// use modlib::{Block,SampleRate,dsp::Goertzel};
-/// let mut power=Vec::new();
-/// Goertzel::new(SampleRate::new(8000)?,2000.0,4)?
-///     .process(&[1.0,0.0,-1.0,0.0],&mut power);
-/// assert!((power[0]-0.25).abs()<1e-10);
+/// use modlib::{Block, SampleRate, dsp::Goertzel};
+/// let mut power = Vec::new();
+/// Goertzel::new(SampleRate::new(8000)?, 2000.0, 4)?
+///     .process(&[1.0, 0.0, -1.0, 0.0], &mut power);
+/// assert!((power[0] - 0.25).abs() < 1e-10);
 /// # Ok::<(), modlib::ConfigError>(())
 /// ```
 pub struct Goertzel {

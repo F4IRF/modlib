@@ -103,7 +103,7 @@ fn prototype(
 /// strictly between DC and Nyquist. Length must be odd and at least three.
 ///
 /// ```
-/// use modlib::dsp::firdes::{low_pass, Window};
+/// use modlib::dsp::firdes::{Window, low_pass};
 /// let taps = low_pass(101, 6000.0 / 48000.0, Window::Hamming)?;
 /// assert_eq!(taps.len(), 101);
 /// # Ok::<(), modlib::ConfigError>(())
