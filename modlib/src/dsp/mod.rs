@@ -5,3 +5,6 @@ pub use nco::Nco;
 mod mixer;
 pub use mixer::Mixer;
 pub mod firdes;
+
+mod fir;
+pub use fir::{Fir, Sample};

@@ -73,3 +73,21 @@ fn gaussian_bandwidth_is_half_power() -> Result<(), ConfigError> {
     }
     Ok(())
 }
+
+fn tone(n: usize, f: f64) -> modlib::Complex32 {
+    let (s, c) = (TAU * n as f64 * f).sin_cos();
+    modlib::Complex32::new(c as f32, s as f32)
+}
+
+#[test]
+fn filter_a_two_tone_channel() -> Result<(), ConfigError> {
+    use modlib::{Block, dsp::Fir};
+    let mut fir = Fir::new(&low_pass(101, 0.1, Window::Blackman)?)?;
+    let input: Vec<_> = (0..1000).map(|n| tone(n, 0.025) + tone(n, -0.2)).collect();
+    let mut out = Vec::new();
+    fir.process(&input, &mut out);
+    for (n, &x) in out.iter().enumerate().skip(100) {
+        assert!((x - tone(n - 50, 0.025)).norm() < 0.0002);
+    }
+    Ok(())
+}
