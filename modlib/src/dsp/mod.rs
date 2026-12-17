@@ -1,0 +1,4 @@
+//! Signal processing primitives for real and complex baseband streams.
+
+mod nco;
+pub use nco::Nco;

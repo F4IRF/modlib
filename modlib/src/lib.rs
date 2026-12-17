@@ -15,6 +15,8 @@ use std::{fmt, num::NonZeroU32};
 
 pub use num_complex::Complex32;
 
+pub mod dsp;
+
 #[cfg(feature = "io")]
 pub mod io;
 
