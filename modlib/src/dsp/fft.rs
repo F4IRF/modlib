@@ -39,8 +39,13 @@ impl Fft {
         if frame.len() != self.plan.len() {
             return Err(ConfigError("FFT frame length"));
         }
-        self.plan.process_with_scratch(frame, &mut self.scratch);
+        self.transform_frame(frame);
         Ok(())
+    }
+
+    // Only used internally with exactly one frame of the planned length.
+    pub(super) fn transform_frame(&mut self, frame: &mut [Complex32]) {
+        self.plan.process_with_scratch(frame, &mut self.scratch);
     }
 }
 

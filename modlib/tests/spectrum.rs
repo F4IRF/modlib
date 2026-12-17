@@ -25,3 +25,23 @@ fn signed_bins_and_parseval() -> Result<(), ConfigError> {
     }
     Ok(())
 }
+
+#[test]
+fn welch_calibration_and_overlap() -> Result<(), ConfigError> {
+    use modlib::{
+        SampleRate,
+        dsp::{Spectrum, firdes::Window},
+    };
+    for window in [Window::Rectangular, Window::Blackman, Window::Kaiser(7.0)] {
+        let n = 128;
+        let mut psd = Spectrum::new(SampleRate::new(8192)?, n, 64, 3, window)?;
+        let mut out = Vec::new();
+        psd.process(&tone(7.0, n, 5), &mut out);
+        assert_eq!(out.len(), 3 * n);
+        for bins in out.chunks_exact(n) {
+            assert!(bins.iter().all(|&x| x <= bins[7]));
+            assert!((bins.iter().sum::<f64>() * 64.0 - 1.0).abs() < 2e-6);
+        }
+    }
+    Ok(())
+}

@@ -16,3 +16,8 @@ pub use resample::Resampler;
 mod fft;
 #[cfg(feature = "fft")]
 pub use fft::Fft;
+
+#[cfg(feature = "fft")]
+mod spectrum;
+#[cfg(feature = "fft")]
+pub use spectrum::Spectrum;
