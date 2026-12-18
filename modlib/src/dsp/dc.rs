@@ -4,7 +4,8 @@ use std::f64::consts::TAU;
 
 /// One-pole DC rejection with transfer function
 /// (1+r)/2 × (1 − z⁻¹)/(1 − r z⁻¹). Gain is unity at Nyquist.
-/// Non-finite input clears the state and emits zero.
+/// Non-finite input clears the state and emits zero. For constant input,
+/// a decaying tail is zeroed once both component powers are subnormal.
 ///
 /// ```
 /// use modlib::{Block, SampleRate, dsp::DcBlocker};
@@ -44,10 +45,18 @@ impl<T: Sample + Into<Complex32>> Block for DcBlocker<T> {
     type Out = T;
     fn process(&mut self, input: &[T], out: &mut Vec<T>) {
         for &x in input {
-            self.output = (x - self.previous) * ((1.0 + self.pole) * 0.5) + self.output * self.pole;
+            let delta = x - self.previous;
+            self.output = delta * ((1.0 + self.pole) * 0.5) + self.output * self.pole;
             self.previous = x;
-            if !self.output.into().is_finite() {
+            let z = self.output.into();
+            if !z.is_finite() {
                 self.reset();
+            } else if z.re.abs().max(z.im.abs()) < f32::MIN_POSITIVE.sqrt()
+                && delta.into() == Complex32::default()
+            {
+                // A long silent guard can otherwise leave a subnormal
+                // feedback value in every subsequent mixer and FIR tap.
+                self.output = T::default();
             }
             out.push(self.output);
         }
@@ -61,6 +70,18 @@ impl<T: Sample + Into<Complex32>> Block for DcBlocker<T> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn constant_input_settles_without_losing_the_previous_sample() -> Result<(), ConfigError> {
+        let mut dc = DcBlocker::new(SampleRate::new(48000)?, 500.)?;
+        let mut y = Vec::new();
+        let z = Complex32::new(0.125, -0.5);
+        dc.process(&[z; 2048], &mut y);
+        dc.process(&[z, Complex32::default()], &mut y);
+        assert_eq!(y[2047], Complex32::default());
+        assert_eq!(y[2048], Complex32::default());
+        assert_eq!(y[2049], -y[0]);
+        Ok(())
+    }
     #[test]
     fn corner_and_invalid_samples() -> Result<(), ConfigError> {
         let fs = SampleRate::new(4)?;

@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="763.2pt" height="223.2pt" viewBox="0 0 763.2 223.2" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <title>Little-endian CS16</title>
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:title>Little-endian CS16</dc:title>
+    <dc:description>The four bytes 00 40 00 C0 form two words, I followed by Q.</dc:description>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>modlib</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 223.2
+L 763.2 223.2
+L 763.2 0
+L 0 0
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 30.528 158.8608
+L 206.064 158.8608
+L 206.064 85.0752
+L 30.528 85.0752
+z
+" clip-path="url(#pf2edbaa6d4)" style="fill: #0066a1; stroke: #ffffff; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 206.064 158.8608
+L 381.6 158.8608
+L 381.6 85.0752
+L 206.064 85.0752
+z
+" clip-path="url(#pf2edbaa6d4)" style="fill: #0066a1; stroke: #ffffff; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 381.6 158.8608
+L 557.136 158.8608
+L 557.136 85.0752
+L 381.6 85.0752
+z
+" clip-path="url(#pf2edbaa6d4)" style="fill: #007667; stroke: #ffffff; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 557.136 158.8608
+L 732.672 158.8608
+L 732.672 85.0752
+L 557.136 85.0752
+z
+" clip-path="url(#pf2edbaa6d4)" style="fill: #007667; stroke: #ffffff; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #132f48" x="381.6" y="69.06165" transform="rotate(-0 381.6 69.06165)">Read order of the four bytes  →</text>
+   </g>
+   <g id="text_2">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; fill: #ffffff" transform="translate(109.946625 117.420797)">00</text>
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; fill: #ffffff" transform="translate(102.252562 133.137703)">I low</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; fill: #ffffff" transform="translate(285.482625 117.373922)">40</text>
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; fill: #ffffff" transform="translate(274.617 133.090828)">I high</text>
+   </g>
+   <g id="text_4">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; fill: #ffffff" transform="translate(461.018625 117.420797)">00</text>
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; fill: #ffffff" transform="translate(450.455813 133.137703)">Q low</text>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; fill: #ffffff" transform="translate(636.325875 117.373922)">C0</text>
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; fill: #ffffff" transform="translate(622.82025 133.090828)">Q high</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #132f48" x="381.6" y="192.640113" transform="rotate(-0 381.6 192.640113)">I = 0x4000 / 32768 = +0.5                 Q = −16384 / 32768 = −0.5</text>
+   </g>
+  </g>
+  <g id="patch_6">
+   <path d="M 15.264 30.96
+L 19.8432 30.96
+L 19.8432 13.68
+L 15.264 13.68
+z
+" style="fill: #007667"/>
+  </g>
+  <g id="text_7">
+   <text style="font-weight: 700; font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #132f48" x="33.5808" y="28.8" transform="rotate(-0 33.5808 28.8)">Little-endian CS16</text>
+  </g>
+  <g id="text_8">
+   <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #007667" x="729.6192" y="28.08" transform="rotate(-0 729.6192 28.08)">1.03   /   FRONT END</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pf2edbaa6d4">
+   <rect x="30.528" y="34.128" width="702.144" height="175.68"/>
+  </clipPath>
+ </defs>
+</svg>

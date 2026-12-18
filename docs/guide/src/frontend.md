@@ -1,51 +1,33 @@
-# Extraire un canal d’un enregistrement IQ
+# Extract a channel from an IQ recording
 
-L’[exemple complet](../../../modlib/examples/frontend.rs) sélectionne un canal situé
-24 kHz au-dessus du centre de la capture. Il lit des paires I puis Q en entiers
-signés de 16 bits à 192 kéch/s et écrit des paires de flottants de 32 bits à
-32 kéch/s. Les deux flux sont bruts, en petit-boutiste, sans en-tête.
+The [complete example](../../../modlib/examples/frontend.rs) selects a channel 24 kHz above the capture center. It reads signed 16-bit IQ pairs at 192 kS/s and writes 32-bit floating-point pairs at 32 kS/s. Both streams are raw, little-endian and headerless.
 
-Depuis la racine du dépôt, avec une capture au bon format, exécuter
+From the repository root, run the example with a file in the correct format.
 
 ```sh
-cargo run --release -p modlib --features io --example frontend < capture.cs16 > canal.cf32
+cargo run --release -p modlib --features io --example frontend < capture.cs16 > channel.cf32
 ```
 
-Un signal à +25 kHz dans la capture doit apparaître à +1 kHz dans la sortie.
-Le résultat reste un signal IQ. La démodulation audio relève de la couche 2.
+A signal at +25 kHz in the capture should appear at +1 kHz in the output. The result is still IQ. Audio demodulation belongs to layer 2.
 
-## Adapter la chaîne à une capture
+## Adapt the chain to a capture
 
-| Bloc | Réglage de l’exemple | Effet |
+| Block | Example setting | Effect |
 |---|---|---|
-| `IqFormat::Cs16(Endian::Little)` | 4 octets par paire | Divise chaque composante par 32 768. |
-| `DcBlocker` | 50 Hz | Réduit le pic continu avant de déplacer le canal. |
-| `Mixer` | +24 000 Hz | Soustrait 24 kHz à chaque fréquence. |
-| `FirDecimator` | 193 coefficients, coupure à 12 kHz, facteur 4 | Limite la bande et passe de 192 à 48 kéch/s. |
-| `Resampler` | 2/3 | Passe de 48 à 32 kéch/s. |
-| `Agc` | cible 0,5, attaque 1 ms, relâchement 10 ms | Stabilise l’enveloppe, avec un gain maximal de 20. |
+| `IqFormat::Cs16(Endian::Little)` | 4 bytes per pair | Divides each component by 32,768. |
+| `DcBlocker` | 50 Hz | Reduces the DC spike before shifting the channel. |
+| `Mixer` | +24,000 Hz | Subtracts 24 kHz from every frequency. |
+| `FirDecimator` | 193 taps, 12 kHz cutoff, factor 4 | Limits bandwidth and converts 192 to 48 kS/s. |
+| `Resampler` | 2/3 | Converts 48 to 32 kS/s. |
+| `Agc` | Target 0.5, 1 ms attack, 10 ms release | Stabilizes the envelope with a maximum gain of 20. |
 
-Pour changer de cadence, recalculer la coupure du FIR en cycles par échantillon
-avec `coupure_hz / cadence_entrée_hz`. La bande de transition doit laisser
-assez de place pour rejeter les fréquences qui se replieraient après décimation.
-`Resampler::new(L, M)` multiplie la cadence par L/M. Les rapports admis vont
-de 1/256 à 256. Pour un rapport non entier sans fraction connue, utiliser
-`Resampler::fractional`.
+When changing rates, recalculate the FIR cutoff in cycles per sample as `cutoff_hz / input_rate_hz`. Allow sufficient transition width to reject frequencies that would alias into the channel after decimation. `Resampler::new(L, M)` multiplies the input rate by L/M. Supported ratios range from 1/256 to 256. Use `Resampler::fractional` for a noninteger ratio without a known fraction.
 
-Conserver les blocs entre les lectures. `Block::process` consomme la tranche
-entière et ajoute ses sorties au vecteur fourni. Vider les vecteurs temporaires
-avec `clear()` avant de les réutiliser. `reset()` démarre une nouvelle capture
-et efface l’historique des filtres. À la fin du fichier, `IqDecoder::finish()`
-signale une paire incomplète. Les filtres causaux ne prolongent pas le fichier
-automatiquement. Ajouter des zéros en entrée si la fin de la réponse impulsionnelle
-est utile.
+Keep blocks between reads. `Block::process` consumes the whole input slice and appends results to a `Vec`. Clear temporary vectors after use with `clear()`. Call `reset()` for a new capture to clear filter history. At end of file, `IqDecoder::finish()` reports incomplete pairs. Causal filters do not automatically extend the file. Feed zeros at the end if you need the response tail.
 
-## Vérifier le résultat
+## Verify the result
 
-Le test `raw_iq_to_32_khz_rejects_stronger_alias` compare le signal filtré
-à une sinusoïde de référence avant contrôle de gain. Il compense les retards
-du FIR (96 échantillons à 192 kéch/s) et du rééchantillonneur (60 à 48 kéch/s).
-Le test de l’exemple ajoute le décalage continu et vérifie aussi le gain final.
+The `raw_iq_to_32_khz_rejects_stronger_alias` test compares the filtered signal against a reference sinusoid before gain control. It compensates for FIR delay (96 samples at 192 kS/s) and resampler delay (60 samples at 48 kS/s). The example test adds DC offset and checks the final gain.
 
 ```sh
 cargo test -p modlib --features io --test frontend --example frontend
@@ -54,7 +36,4 @@ cargo clippy --workspace --all-targets --all-features -- -D warnings
 cargo doc -p modlib --all-features --no-deps
 ```
 
-L’option `io` active la conversion des octets. L’option `fft` ajoute `Fft`,
-`Spectrum` et `Channelizer`. Les autres blocs DSP sont disponibles sans option.
-La bibliothèque déclare Rust 1.85. Pour les tests, la version de `proptest`
-verrouillée dans ce dépôt demande Rust 1.88 ou plus récent.
+The `io` feature enables byte conversion. Feature `fft` adds `Fft`, `Spectrum` and `Channelizer`. Other DSP blocks require no features. The library declares Rust 1.85. For testing, the locked `proptest` version requires Rust 1.88 or later.

@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="763.2pt" height="223.2pt" viewBox="0 0 763.2 223.2" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <title>AIS, layout of a 168-bit type 1 message</title>
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:title>AIS, layout of a 168-bit type 1 message</dc:title>
+    <dc:description>A type 1 report starts with a common prefix followed by navigation fields including signed coordinates.</dc:description>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>modlib</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 223.2
+L 763.2 223.2
+L 763.2 0
+L 0 0
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 30.528 158.8608
+L 189.346286 158.8608
+L 189.346286 85.0752
+L 30.528 85.0752
+z
+" clip-path="url(#pf2edbaa6d4)" style="fill: #0066a1; stroke: #ffffff; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 189.346286 158.8608
+L 285.473143 158.8608
+L 285.473143 85.0752
+L 189.346286 85.0752
+z
+" clip-path="url(#pf2edbaa6d4)" style="fill: #bd480e; stroke: #ffffff; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 285.473143 158.8608
+L 402.497143 158.8608
+L 402.497143 85.0752
+L 285.473143 85.0752
+z
+" clip-path="url(#pf2edbaa6d4)" style="fill: #007667; stroke: #ffffff; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 402.497143 158.8608
+L 515.341714 158.8608
+L 515.341714 85.0752
+L 402.497143 85.0752
+z
+" clip-path="url(#pf2edbaa6d4)" style="fill: #6a49aa; stroke: #ffffff; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 515.341714 158.8608
+L 732.672 158.8608
+L 732.672 85.0752
+L 515.341714 85.0752
+z
+" clip-path="url(#pf2edbaa6d4)" style="fill: #0066a1; stroke: #ffffff; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #132f48" x="381.6" y="69.06165" transform="rotate(-0 381.6 69.06165)">The prefix contains the type, repeat indicator and MMSI.</text>
+   </g>
+   <g id="text_2">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; fill: #ffffff" transform="translate(101.587768 117.420797)">38</text>
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; fill: #ffffff" transform="translate(89.974018 133.137703)">Prefix</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; fill: #ffffff" transform="translate(229.060339 117.420797)">23</text>
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; fill: #ffffff" transform="translate(222.636589 133.137703)">Nav.</text>
+   </g>
+   <g id="text_4">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; fill: #ffffff" transform="translate(335.635768 117.373922)">28</text>
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; fill: #ffffff" transform="translate(309.91358 133.090828)">Longitude</text>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; fill: #ffffff" transform="translate(450.570054 117.420797)">27</text>
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; fill: #ffffff" transform="translate(430.619116 133.137703)">Latitude</text>
+   </g>
+   <g id="text_6">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; fill: #ffffff" transform="translate(615.657482 117.420797)">52</text>
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; fill: #ffffff" transform="translate(583.990607 133.137703)">Other fields</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #132f48" x="381.6" y="192.640113" transform="rotate(-0 381.6 192.640113)">Bit offsets    0    ·    38    ·    61    ·    89    ·    116</text>
+   </g>
+  </g>
+  <g id="patch_7">
+   <path d="M 15.264 30.96
+L 19.8432 30.96
+L 19.8432 13.68
+L 15.264 13.68
+z
+" style="fill: #007667"/>
+  </g>
+  <g id="text_8">
+   <text style="font-weight: 700; font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #132f48" x="33.5808" y="28.8" transform="rotate(-0 33.5808 28.8)">AIS, layout of a 168-bit type 1 message</text>
+  </g>
+  <g id="text_9">
+   <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #007667" x="729.6192" y="28.08" transform="rotate(-0 729.6192 28.08)">6.04   /   PROTOCOLS</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pf2edbaa6d4">
+   <rect x="30.528" y="34.128" width="702.144" height="175.68"/>
+  </clipPath>
+ </defs>
+</svg>

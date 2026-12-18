@@ -20,6 +20,7 @@ num-complex = "0.4.6"
 rustfft = { version = "6.4", optional = true }
 
 [dev-dependencies]
+criterion = { version = "0.8.2", default-features = false, features = ["cargo_bench_support"] }
 proptest = { version = "1.9", default-features = false, features = ["std"] }
 
 [[test]]
@@ -38,3 +39,44 @@ required-features = ["io"]
 name = "frontend"
 required-features = ["io"]
 test = true
+
+[[example]]
+name = "pluto_interp8"
+required-features = ["io"]
+test = true
+
+[[test]]
+name = "ofdm"
+required-features = ["fft"]
+
+[[bench]]
+name = "modems"
+harness = false
+
+[[example]]
+name = "qpsk"
+test = true
+
+[[example]]
+name = "varicode"
+test = true
+
+[[bench]]
+name = "line_codes"
+harness = false
+
+[[example]]
+name = "fec"
+test = true
+
+[[bench]]
+name = "fec"
+harness = false
+
+[[example]]
+name = "hdlc"
+test = true
+
+[[bench]]
+name = "frame"
+harness = false

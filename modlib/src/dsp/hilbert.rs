@@ -20,6 +20,11 @@ pub struct Hilbert {
 }
 
 impl Hilbert {
+    pub(crate) fn analytic(&mut self, x: f32) -> Complex32 {
+        let i = std::mem::replace(&mut self.delay[self.position], x);
+        self.position = (self.position + 1) % self.delay.len();
+        Complex32::new(i, self.quadrature.filter(x))
+    }
     /// Selects an odd length of 5 to 2²⁰−1. Latency is (length − 1)/2.
     pub fn new(len: usize) -> Result<Self, ConfigError> {
         if len < 5 || len % 2 == 0 {
@@ -48,9 +53,7 @@ impl Block for Hilbert {
     type Out = Complex32;
     fn process(&mut self, input: &[f32], out: &mut Vec<Complex32>) {
         for &x in input {
-            let i = std::mem::replace(&mut self.delay[self.position], x);
-            self.position = (self.position + 1) % self.delay.len();
-            out.push(Complex32::new(i, self.quadrature.filter(x)));
+            out.push(self.analytic(x));
         }
     }
     fn reset(&mut self) {

@@ -44,7 +44,7 @@ impl Fft {
     }
 
     // Only used internally with exactly one frame of the planned length.
-    pub(super) fn transform_frame(&mut self, frame: &mut [Complex32]) {
+    pub(crate) fn transform_frame(&mut self, frame: &mut [Complex32]) {
         self.plan.process_with_scratch(frame, &mut self.scratch);
     }
 }

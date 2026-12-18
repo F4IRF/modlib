@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="763.2pt" height="223.2pt" viewBox="0 0 763.2 223.2" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <title>AX.25 UI, two addresses without relays</title>
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:title>AX.25 UI, two addresses without relays</dc:title>
+    <dc:description>With no relays, two seven-byte addresses precede control 03, PID F0 and text &gt;OK.</dc:description>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>modlib</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 223.2
+L 763.2 223.2
+L 763.2 0
+L 0 0
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 30.528 158.8608
+L 289.212632 158.8608
+L 289.212632 85.0752
+L 30.528 85.0752
+z
+" clip-path="url(#pf2edbaa6d4)" style="fill: #0066a1; stroke: #ffffff; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 289.212632 158.8608
+L 547.897263 158.8608
+L 547.897263 85.0752
+L 289.212632 85.0752
+z
+" clip-path="url(#pf2edbaa6d4)" style="fill: #bd480e; stroke: #ffffff; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 547.897263 158.8608
+L 584.852211 158.8608
+L 584.852211 85.0752
+L 547.897263 85.0752
+z
+" clip-path="url(#pf2edbaa6d4)" style="fill: #007667; stroke: #ffffff; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 584.852211 158.8608
+L 621.807158 158.8608
+L 621.807158 85.0752
+L 584.852211 85.0752
+z
+" clip-path="url(#pf2edbaa6d4)" style="fill: #6a49aa; stroke: #ffffff; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 621.807158 158.8608
+L 732.672 158.8608
+L 732.672 85.0752
+L 621.807158 85.0752
+z
+" clip-path="url(#pf2edbaa6d4)" style="fill: #0066a1; stroke: #ffffff; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #132f48" x="381.6" y="69.06165" transform="rotate(-0 381.6 69.06165)">Order of the 19 bytes after FCS and flag removal</text>
+   </g>
+   <g id="text_2">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; fill: #ffffff" transform="translate(120.685628 117.420797)">Destination</text>
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; fill: #ffffff" transform="translate(141.888128 133.137703)">APRS</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; fill: #ffffff" transform="translate(395.25526 117.420797)">Source</text>
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; fill: #ffffff" transform="translate(386.001197 133.137703)">N0CALL-1</text>
+   </g>
+   <g id="text_4">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="566.374737" y="125.27925" transform="rotate(-0 566.374737 125.27925)">03</text>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="603.329684" y="125.27925" transform="rotate(-0 603.329684 125.27925)">F0</text>
+   </g>
+   <g id="text_6">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="677.239579" y="125.27925" transform="rotate(-0 677.239579 125.27925)">&gt;OK</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #132f48" x="381.6" y="192.640113" transform="rotate(-0 381.6 192.640113)">7 + 7 address bytes, 1 control byte, 1 PID byte and 3 information bytes.</text>
+   </g>
+  </g>
+  <g id="patch_7">
+   <path d="M 15.264 30.96
+L 19.8432 30.96
+L 19.8432 13.68
+L 15.264 13.68
+z
+" style="fill: #007667"/>
+  </g>
+  <g id="text_8">
+   <text style="font-weight: 700; font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #132f48" x="33.5808" y="28.8" transform="rotate(-0 33.5808 28.8)">AX.25 UI, two addresses without relays</text>
+  </g>
+  <g id="text_9">
+   <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #007667" x="729.6192" y="28.08" transform="rotate(-0 729.6192 28.08)">6.01   /   PROTOCOLS</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pf2edbaa6d4">
+   <rect x="30.528" y="34.128" width="702.144" height="175.68"/>
+  </clipPath>
+ </defs>
+</svg>

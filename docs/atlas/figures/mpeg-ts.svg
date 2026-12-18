@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="763.2pt" height="216pt" viewBox="0 0 763.2 216" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <title>MPEG-TS, acquisition at the fifth marker</title>
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:title>MPEG-TS, acquisition at the fifth marker</dc:title>
+    <dc:description>Five markers spaced 188 bytes apart enclose four complete packets.</dc:description>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>modlib</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 216
+L 763.2 216
+L 763.2 0
+L 0 0
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 68.443776 145.7568
+L 225.021888 145.7568
+L 225.021888 91.8432
+L 68.443776 91.8432
+z
+" clip-path="url(#p4670d25cec)" style="fill: #0066a1; stroke: #ffffff; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 225.021888 145.7568
+L 381.6 145.7568
+L 381.6 91.8432
+L 225.021888 91.8432
+z
+" clip-path="url(#p4670d25cec)" style="fill: #007667; stroke: #ffffff; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 381.6 145.7568
+L 538.178112 145.7568
+L 538.178112 91.8432
+L 381.6 91.8432
+z
+" clip-path="url(#p4670d25cec)" style="fill: #0066a1; stroke: #ffffff; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 538.178112 145.7568
+L 694.756224 145.7568
+L 694.756224 91.8432
+L 538.178112 91.8432
+z
+" clip-path="url(#p4670d25cec)" style="fill: #007667; stroke: #ffffff; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 68.443776 150.8112
+L 68.443776 76.68
+" clip-path="url(#p4670d25cec)" style="fill: none; stroke: #bd480e; stroke-width: 2.5; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 225.021888 150.8112
+L 225.021888 76.68
+" clip-path="url(#p4670d25cec)" style="fill: none; stroke: #bd480e; stroke-width: 2.5; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_3">
+    <path d="M 381.6 150.8112
+L 381.6 76.68
+" clip-path="url(#p4670d25cec)" style="fill: none; stroke: #bd480e; stroke-width: 2.5; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_4">
+    <path d="M 538.178112 150.8112
+L 538.178112 76.68
+" clip-path="url(#p4670d25cec)" style="fill: none; stroke: #bd480e; stroke-width: 2.5; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_5">
+    <path d="M 694.756224 150.8112
+L 694.756224 76.68
+" clip-path="url(#p4670d25cec)" style="fill: none; stroke: #bd480e; stroke-width: 2.5; stroke-linecap: square"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; fill: #ffffff" transform="translate(117.853144 114.205922)">Packet 1</text>
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; fill: #ffffff" transform="translate(113.405644 129.922828)">188 bytes</text>
+   </g>
+   <g id="text_2">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; fill: #ffffff" transform="translate(274.431257 114.205922)">Packet 2</text>
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; fill: #ffffff" transform="translate(269.983757 129.922828)">188 bytes</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; fill: #ffffff" transform="translate(431.009368 114.205922)">Packet 3</text>
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; fill: #ffffff" transform="translate(426.561869 129.922828)">188 bytes</text>
+   </g>
+   <g id="text_4">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; fill: #ffffff" transform="translate(587.58748 114.205922)">Packet 4</text>
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; fill: #ffffff" transform="translate(583.13998 129.922828)">188 bytes</text>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #bd480e" x="68.443776" y="64.8864" transform="rotate(-0 68.443776 64.8864)">0x47</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #132f48" x="68.443776" y="176.0832" transform="rotate(-0 68.443776 176.0832)">0</text>
+   </g>
+   <g id="text_7">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #bd480e" x="225.021888" y="64.8864" transform="rotate(-0 225.021888 64.8864)">0x47</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #132f48" x="225.021888" y="176.0832" transform="rotate(-0 225.021888 176.0832)">188</text>
+   </g>
+   <g id="text_9">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #bd480e" x="381.6" y="64.8864" transform="rotate(-0 381.6 64.8864)">0x47</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #132f48" x="381.6" y="176.0832" transform="rotate(-0 381.6 176.0832)">376</text>
+   </g>
+   <g id="text_11">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #bd480e" x="538.178112" y="64.8864" transform="rotate(-0 538.178112 64.8864)">0x47</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #132f48" x="538.178112" y="176.0832" transform="rotate(-0 538.178112 176.0832)">564</text>
+   </g>
+   <g id="text_13">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #bd480e" x="694.756224" y="64.8864" transform="rotate(-0 694.756224 64.8864)">0x47</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #132f48" x="694.756224" y="176.0832" transform="rotate(-0 694.756224 176.0832)">752</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #132f48" x="381.6" y="203.04" transform="rotate(-0 381.6 203.04)">Byte index</text>
+   </g>
+  </g>
+  <g id="patch_6">
+   <path d="M 15.264 30.96
+L 19.8432 30.96
+L 19.8432 13.68
+L 15.264 13.68
+z
+" style="fill: #007667"/>
+  </g>
+  <g id="text_16">
+   <text style="font-weight: 700; font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #132f48" x="33.5808" y="28.8" transform="rotate(-0 33.5808 28.8)">MPEG-TS, acquisition at the fifth marker</text>
+  </g>
+  <g id="text_17">
+   <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #007667" x="729.6192" y="28.08" transform="rotate(-0 729.6192 28.08)">5.06   /   FRAMING</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p4670d25cec">
+   <rect x="30.528" y="34.56" width="702.144" height="168.48"/>
+  </clipPath>
+ </defs>
+</svg>

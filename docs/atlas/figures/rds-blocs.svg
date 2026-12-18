@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="763.2pt" height="244.8pt" viewBox="0 0 763.2 244.8" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <title>RDS, the 104 bits of a group</title>
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:title>RDS, the 104 bits of a group</dc:title>
+    <dc:description>A, B, C and D each occupy 26 bits. C′ may take the third position.</dc:description>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>modlib</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 244.8
+L 763.2 244.8
+L 763.2 0
+L 0 0
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 33.336576 163.0368
+L 137.902021 163.0368
+L 137.902021 99.9072
+L 33.336576 99.9072
+z
+" clip-path="url(#pde0eca04da)" style="fill: #0066a1; stroke: #ffffff; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 137.902021 163.0368
+L 203.255424 163.0368
+L 203.255424 99.9072
+L 137.902021 99.9072
+z
+" clip-path="url(#pde0eca04da)" style="fill: #007667; stroke: #ffffff; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 208.872576 163.0368
+L 313.438021 163.0368
+L 313.438021 99.9072
+L 208.872576 99.9072
+z
+" clip-path="url(#pde0eca04da)" style="fill: #0066a1; stroke: #ffffff; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 313.438021 163.0368
+L 378.791424 163.0368
+L 378.791424 99.9072
+L 313.438021 99.9072
+z
+" clip-path="url(#pde0eca04da)" style="fill: #007667; stroke: #ffffff; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 384.408576 163.0368
+L 488.974021 163.0368
+L 488.974021 99.9072
+L 384.408576 99.9072
+z
+" clip-path="url(#pde0eca04da)" style="fill: #0066a1; stroke: #ffffff; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 488.974021 163.0368
+L 554.327424 163.0368
+L 554.327424 99.9072
+L 488.974021 99.9072
+z
+" clip-path="url(#pde0eca04da)" style="fill: #007667; stroke: #ffffff; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 559.944576 163.0368
+L 664.510021 163.0368
+L 664.510021 99.9072
+L 559.944576 99.9072
+z
+" clip-path="url(#pde0eca04da)" style="fill: #0066a1; stroke: #ffffff; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 664.510021 163.0368
+L 729.863424 163.0368
+L 729.863424 99.9072
+L 664.510021 99.9072
+z
+" clip-path="url(#pde0eca04da)" style="fill: #007667; stroke: #ffffff; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #132f48" x="118.296" y="68.3424" transform="rotate(-0 118.296 68.3424)">A</text>
+   </g>
+   <g id="text_2">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="85.619298" y="134.507312" transform="rotate(-0 85.619298 134.507312)">16 bits</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="170.578722" y="134.507312" transform="rotate(-0 170.578722 134.507312)">10 bits</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #007667" x="118.296" y="184.7376" transform="rotate(-0 118.296 184.7376)">0FC</text>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #132f48" x="293.832" y="68.3424" transform="rotate(-0 293.832 68.3424)">B</text>
+   </g>
+   <g id="text_6">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="261.155298" y="134.507312" transform="rotate(-0 261.155298 134.507312)">16 bits</text>
+   </g>
+   <g id="text_7">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="346.114722" y="134.507312" transform="rotate(-0 346.114722 134.507312)">10 bits</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #007667" x="293.832" y="184.7376" transform="rotate(-0 293.832 184.7376)">198</text>
+   </g>
+   <g id="text_9">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #132f48" x="469.368" y="68.3424" transform="rotate(-0 469.368 68.3424)">C or C′</text>
+   </g>
+   <g id="text_10">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="436.691298" y="134.507312" transform="rotate(-0 436.691298 134.507312)">16 bits</text>
+   </g>
+   <g id="text_11">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="521.650722" y="134.507312" transform="rotate(-0 521.650722 134.507312)">10 bits</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #007667" x="469.368" y="184.7376" transform="rotate(-0 469.368 184.7376)">168 or 350</text>
+   </g>
+   <g id="text_13">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #132f48" x="644.904" y="68.3424" transform="rotate(-0 644.904 68.3424)">D</text>
+   </g>
+   <g id="text_14">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="612.227298" y="134.507312" transform="rotate(-0 612.227298 134.507312)">16 bits</text>
+   </g>
+   <g id="text_15">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="697.186722" y="134.507312" transform="rotate(-0 697.186722 134.507312)">10 bits</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #007667" x="644.904" y="184.7376" transform="rotate(-0 644.904 184.7376)">1B4</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #132f48" x="381.6" y="222.2208" transform="rotate(-0 381.6 222.2208)">Blue shows data. Green shows checkwords and their hexadecimal offsets.</text>
+   </g>
+  </g>
+  <g id="patch_10">
+   <path d="M 15.264 30.96
+L 19.8432 30.96
+L 19.8432 13.68
+L 15.264 13.68
+z
+" style="fill: #007667"/>
+  </g>
+  <g id="text_18">
+   <text style="font-weight: 700; font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #132f48" x="33.5808" y="28.8" transform="rotate(-0 33.5808 28.8)">RDS, the 104 bits of a group</text>
+  </g>
+  <g id="text_19">
+   <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #007667" x="729.6192" y="28.08" transform="rotate(-0 729.6192 28.08)">5.05   /   FRAMING</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pde0eca04da">
+   <rect x="30.528" y="32.832" width="702.144" height="197.28"/>
+  </clipPath>
+ </defs>
+</svg>

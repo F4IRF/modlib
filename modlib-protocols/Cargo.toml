@@ -1,0 +1,42 @@
+[package]
+name = "modlib-protocols"
+version = "0.1.0"
+description = "Typed messages for public radio broadcasts and amateur packet radio"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+default = []
+io = ["modlib/io"]
+serde = ["dep:serde"]
+
+[dependencies]
+modlib = { path = "../modlib", version = "0.1.0" }
+serde = { version = "1", features = ["derive"], optional = true }
+
+[dev-dependencies]
+criterion = { version = "0.8.2", default-features = false, features = ["cargo_bench_support"] }
+serde_json = "1"
+proptest = { version = "1.9", default-features = false, features = ["std"] }
+
+[[example]]
+name = "aprs"
+test = true
+
+[[example]]
+name = "adsb_iq"
+required-features = ["io"]
+test = true
+
+[[bench]]
+name = "messages"
+harness = false
+
+[[example]]
+name = "pluto_rx"
+required-features = ["io"]
+test = true

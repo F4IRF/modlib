@@ -1,0 +1,51 @@
+[package]
+name = "modlib-fuzz"
+version = "0.0.0"
+publish = false
+edition = "2024"
+
+[package.metadata]
+cargo-fuzz = true
+
+[workspace]
+members = ["."]
+
+[dependencies]
+libfuzzer-sys = "0.4"
+modlib-protocols = { path = "../modlib-protocols" }
+modlib = { path = "../modlib", features = ["io", "fft"] }
+
+[[bin]]
+name = "demodulators"
+path = "fuzz_targets/demodulators.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "line_codes"
+path = "fuzz_targets/line_codes.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "fec"
+path = "fuzz_targets/fec.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "frame"
+path = "fuzz_targets/frame.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "protocols"
+path = "fuzz_targets/protocols.rs"
+test = false
+doc = false
+bench = false

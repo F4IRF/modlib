@@ -1,5 +1,5 @@
 //! Shared streaming contract, exercised with reproducible random partitions.
-use modlib::{Block, Complex32, SampleRate, dsp::*};
+use modlib::{Block, Complex32, Demodulator, SampleRate, analog::Analog, digital::Linear, dsp::*};
 use proptest::prelude::*;
 use proptest::test_runner::RngSeed;
 
@@ -55,6 +55,134 @@ fn exercise(samples: &[i16], chunks: &[usize]) {
         .map(|(&i, &q)| Complex32::new(i, q))
         .collect();
     let rate = SampleRate::new(48_000).expect("positive");
+    check(modlib::analog::FmDiscriminator::new(rate), &iq, chunks);
+    check(
+        modlib::sync::CarrierRecovery::new(modlib::sync::Detector::Costas4, 0.03).expect("loop"),
+        &iq,
+        chunks,
+    );
+    check(
+        modlib::sync::TimingRecovery::new(2.5, modlib::sync::TimingDetector::Gardner, 0.01)
+            .expect("clock"),
+        &iq,
+        chunks,
+    );
+    let link = modlib::digital::LinearDemod::builder()
+        .sample_rate(rate)
+        .symbol_rate(modlib::Hz(12000.0))
+        .timing(modlib::sync::TimingDetector::Gardner, 0.01)
+        .carrier(0.02, 0.0, 0.0);
+    check(link.build().expect("linear"), &iq, chunks);
+    let labels: Vec<_> = samples.iter().map(|&x| x as u16 % 2).collect();
+    check(link.modulator().expect("tx"), &labels, chunks);
+    for preset in [Linear::Oqpsk, Linear::Pi4Dqpsk, Linear::Dpsk(8)] {
+        let config = link.clone().preset(preset);
+        check(
+            config.modulator().expect("offset or differential tx"),
+            &labels,
+            chunks,
+        );
+        check(
+            config.build().expect("offset or differential rx"),
+            &iq,
+            chunks,
+        );
+    }
+    check(
+        modlib::digital::Slicer::new(4, -1.0, 1.0)
+            .expect("levels")
+            .adaptive(100.0)
+            .expect("release"),
+        &real,
+        chunks,
+    );
+    let (tx, rx) = modlib::digital::Pulse::Ppm(4).link(rate, 12).expect("ppm");
+    check(tx, &labels, chunks);
+    check(rx, &iq, chunks);
+    for mode in [
+        Analog::nbfm(),
+        Analog::wbfm(50e-6),
+        Analog::Pm(1.2),
+        Analog::Am {
+            depth: 0.7,
+            synchronous: true,
+        },
+        Analog::Am {
+            depth: 0.7,
+            synchronous: false,
+        },
+        Analog::Usb(1000.0),
+        Analog::Lsb(1000.0),
+        Analog::Dsb,
+        Analog::Cw {
+            pitch: 700.0,
+            cutoff: 250.0,
+        },
+    ] {
+        let audio_rate = SampleRate::new(192_000).expect("positive");
+        let (tx, rx) = mode.link(audio_rate).expect("analog modem");
+        assert_eq!(rx.sample_rate(), audio_rate);
+        check(tx, &real, chunks);
+        check(rx, &iq, chunks);
+    }
+    let (tx, rx) = modlib::digital::Cpfsk::msk()
+        .gaussian(0.3)
+        .link(rate, 4)
+        .expect("GMSK");
+    check(tx, &labels, chunks);
+    check(rx, &iq, chunks);
+    let (tx, rx) = modlib::digital::Afsk::BELL_202
+        .link(rate, 40)
+        .expect("AFSK");
+    check(tx, &labels, chunks);
+    check(rx, &real, chunks);
+    #[cfg(feature = "fft")]
+    {
+        let rx = modlib::digital::MfskDemod::new(rate, 16, 8).expect("FFT");
+        assert_eq!(rx.sample_rate(), rate);
+        check(rx, &iq, chunks);
+        check(
+            modlib::digital::CssMod::new(7).expect("SF"),
+            &labels[..labels.len().min(4)],
+            chunks,
+        );
+        let rx = modlib::digital::CssDemod::new(rate, 7).expect("SF");
+        assert_eq!(rx.sample_rate(), rate);
+        check(rx, &iq, chunks);
+    }
+    let code = [1, 1, -1];
+    check(
+        modlib::digital::DsssSpreader::new(&code).expect("code"),
+        &iq,
+        chunks,
+    );
+    let rx = modlib::digital::DsssDespreader::new(rate, &code).expect("code");
+    assert_eq!(rx.sample_rate(), rate);
+    check(rx, &iq, chunks);
+    #[cfg(feature = "fft")]
+    {
+        use modlib::digital::{Constellation, Ofdm};
+        let (tx, rx) = Ofdm::new(16, 4, &[1, 8], Constellation::psk(2, 0.0).expect("PSK"))
+            .expect("plan")
+            .link(rate, 1.0)
+            .expect("OFDM");
+        assert_eq!(rx.sample_rate(), rate);
+        check(tx, &labels, chunks);
+        check(rx, &iq, chunks);
+    }
+    check(
+        modlib::digital::Equalizer::cma(5, 0.1, 1.0).expect("CMA"),
+        &iq,
+        chunks,
+    );
+    let (_, rx) = modlib::digital::Cpfsk::msk()
+        .coherent_msk(rate, 4)
+        .expect("MSK");
+    check(rx, &iq, chunks);
+    let (_, rx) = modlib::digital::Cpfsk::msk().link(rate, 4).expect("MSK");
+    check(rx.timing(0.01).expect("clock"), &iq, chunks);
+    let (_, rx) = modlib::digital::Pulse::Ook.link(rate, 4).expect("OOK");
+    check(rx.timing(0.01).expect("clock"), &iq, chunks);
     check(Mixer::new(rate, 12_345.0).expect("offset"), &iq, chunks);
     #[cfg(feature = "fft")]
     check(Channelizer::new(5, 9).expect("bank"), &iq, chunks);

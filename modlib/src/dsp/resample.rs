@@ -30,7 +30,7 @@ impl<T: Sample> Resampler<T> {
     /// Exact integer L/M clock. Both terms must be positive. The ratio
     /// must be between 1/256 and 256 to bound filter size and expansion.
     pub fn new(up: u32, down: u32) -> Result<Self, ConfigError> {
-        Self::build(u64::from(up), u64::from(down))
+        Self::build(u64::from(up), u64::from(down), 0.9, 256)
     }
 
     /// Approximates an arbitrary output/input ratio in [1/256, 256]
@@ -41,12 +41,20 @@ impl<T: Sample> Resampler<T> {
             return Err(ConfigError("resampling ratio"));
         }
         const SCALE: u64 = 1 << 44;
-        Self::build((ratio * SCALE as f64).round() as u64, SCALE)
+        Self::build((ratio * SCALE as f64).round() as u64, SCALE, 0.9, 256)
     }
 
-    fn build(up: u64, down: u64) -> Result<Self, ConfigError> {
+    // A channel with a guard band can center the transition at Nyquist.
+    // In particular, repeated 2 MS/s PPM pulses need energy at 1 MHz.
+    pub(super) fn channel(up: u32, down: u32) -> Result<Self, ConfigError> {
+        // The channel selector also accepts wideband captures. A 30.72
+        // MS/s Pluto recording needs factors of 640 (Bell 202) and 400 (AIS).
+        Self::build(u64::from(up), u64::from(down), 1.0, 2048)
+    }
+
+    fn build(up: u64, down: u64, cutoff: f64, max_decimation: u32) -> Result<Self, ConfigError> {
         let ratio = up as f64 / down as f64;
-        if !(1.0 / 256.0..=256.0).contains(&ratio) {
+        if !(1.0 / f64::from(max_decimation)..=256.0).contains(&ratio) {
             return Err(ConfigError("resampling ratio"));
         }
         let (mut a, mut b) = (up, down);
@@ -54,10 +62,13 @@ impl<T: Sample> Resampler<T> {
             (a, b) = (b, a % b);
         }
         let (up, down) = (up / a, down / a);
-        let count = up.min(256);
         let bandwidth = ratio.min(1.0);
         let delay = (40.0 / bandwidth).ceil() as usize;
         let len = 2 * delay + 1;
+        // Match the existing worst-case bank size at 256:1. Longer filters
+        // need fewer fractional phases because the passband is narrower.
+        const MAX_TAPS: usize = (2 * 40 * 256 + 1) * (256 + 1);
+        let count = up.min(256).min((MAX_TAPS / len - 1) as u64);
         let window = Window::Blackman.weights(len)?;
         let mut phases = Vec::new();
         for p in 0..=count {
@@ -67,7 +78,7 @@ impl<T: Sample> Resampler<T> {
                 .enumerate()
                 .map(|(k, &w)| {
                     let t = k as f64 - delay as f64 + frac;
-                    f64::from(w) * sinc(0.9 * bandwidth * t)
+                    f64::from(w) * sinc(cutoff * bandwidth * t)
                 })
                 .collect();
             let gain: f64 = taps.iter().sum();
@@ -85,6 +96,14 @@ impl<T: Sample> Resampler<T> {
     /// Group delay in input samples.
     pub fn delay(&self) -> usize {
         self.phases[0].len() / 2
+    }
+
+    // Load the FIR delay line before starting the output clock. This keeps
+    // the first timestamp exact even for a non-integral rate conversion.
+    pub(super) fn prime(&mut self, input: &[T]) {
+        for &sample in input {
+            self.history.push(sample);
+        }
     }
 
     fn interpolate(&self) -> T {
